@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>月幕 LunaScene</title>
+  <meta name="description" content="月幕 LunaScene — 开源 AI 影像创作工作台">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230a0a0a'/><text x='32' y='44' text-anchor='middle' font-family='ui-sans-serif,system-ui,serif' font-size='28' fill='%23f4f4f5'>月</text></svg>">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --fg: #f4f4f5;
+      --muted: #a1a1aa;
+      --line: rgba(244, 244, 245, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 45% at 20% -8%, rgba(180, 190, 220, 0.07), transparent 55%),
+        radial-gradient(ellipse 45% 35% at 90% 110%, rgba(255,255,255,0.03), transparent 50%);
+    }
+    header, main, footer { position: relative; }
+    header {
+      padding: 2.25rem 6vw 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    header .brand {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    header a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+    header a:hover { color: var(--fg); }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 12vh 6vw 8vh;
+      max-width: 52rem;
+    }
+    h1 {
+      font-size: clamp(3rem, 9vw, 5.75rem);
+      font-weight: 520;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .sub {
+      margin-top: 0.85rem;
+      font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    p.lead {
+      margin-top: 2rem;
+      max-width: 28rem;
+      color: var(--muted);
+      font-size: 1.125rem;
+      line-height: 1.75;
+    }
+    .links {
+      margin-top: 3.5rem;
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .links a {
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.15rem;
+      transition: border-color 0.2s ease;
+    }
+    .links a:hover { border-bottom-color: var(--fg); }
+    footer {
+      padding: 0 6vw 2.25rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">Product</span>
+    <a href="https://bowluna.com">BOWLUNA</a>
+  </header>
+  <main>
+    <h1>月幕</h1>
+    <p class="sub">LunaScene</p>
+    <p class="lead">开源 AI 影像创作工作台。<br>An open-source workbench for creating with AI video.</p>
+    <nav class="links">
+      <a href="https://github.com/BOWLUNA/LunaScene">GitHub</a>
+      <a href="https://bowluna.com">BOWLUNA</a>
+    </nav>
+  </main>
+  <footer>© 2026 BOWLUNA</footer>
+</body>
+</html>
