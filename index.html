@@ -1,122 +1,193 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>月幕 LunaScene</title>
-  <meta name="description" content="月幕 LunaScene — 开源 AI 影像创作工作台">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230a0a0a'/><text x='32' y='44' text-anchor='middle' font-family='ui-sans-serif,system-ui,serif' font-size='28' fill='%23f4f4f5'>月</text></svg>">
-  <style>
-    :root {
-      --bg: #0a0a0a;
-      --fg: #f4f4f5;
-      --muted: #a1a1aa;
-      --line: rgba(244, 244, 245, 0.12);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
-    body {
-      background: var(--bg);
-      color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      min-height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 70% 45% at 20% -8%, rgba(180, 190, 220, 0.07), transparent 55%),
-        radial-gradient(ellipse 45% 35% at 90% 110%, rgba(255,255,255,0.03), transparent 50%);
-    }
-    header, main, footer { position: relative; }
-    header {
-      padding: 2.25rem 6vw 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-    }
-    header .brand {
-      font-size: 0.75rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    header a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.85rem;
-    }
-    header a:hover { color: var(--fg); }
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 12vh 6vw 8vh;
-      max-width: 52rem;
-    }
-    h1 {
-      font-size: clamp(3rem, 9vw, 5.75rem);
-      font-weight: 520;
-      letter-spacing: -0.03em;
-      line-height: 1;
-    }
-    .sub {
-      margin-top: 0.85rem;
-      font-size: clamp(1.15rem, 2.5vw, 1.5rem);
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      font-weight: 400;
-    }
-    p.lead {
-      margin-top: 2rem;
-      max-width: 28rem;
-      color: var(--muted);
-      font-size: 1.125rem;
-      line-height: 1.75;
-    }
-    .links {
-      margin-top: 3.5rem;
-      display: flex;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-    .links a {
-      color: var(--fg);
-      text-decoration: none;
-      font-size: 0.95rem;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 0.15rem;
-      transition: border-color 0.2s ease;
-    }
-    .links a:hover { border-bottom-color: var(--fg); }
-    footer {
-      padding: 0 6vw 2.25rem;
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-  </style>
+  <meta name="theme-color" content="#0d0c13">
+  <meta name="description" content="月幕 LunaScene 是面向个人和小团队的 AI 影像创作工作台。在一张画布上组织 ComfyUI 工作流、图片与视频，用自己的 GPU 实例完成创作。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="月幕 LunaScene">
+  <meta property="og:description" content="面向个人和小团队的 AI 影像创作工作台。">
+  <meta property="og:url" content="https://lunascene.bowluna.com/">
+  <title>月幕 LunaScene · AI 影像创作工作台</title>
+  <link rel="canonical" href="https://lunascene.bowluna.com/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='ui-sans-serif,system-ui,serif' font-size='28' fill='%23f4f4f5'%3E月%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="module" src="assets/site.js"></script>
 </head>
 <body>
-  <header>
-    <span class="brand">Product</span>
-    <a href="https://bowluna.com">BOWLUNA</a>
+  <a class="skip-link" href="#top" data-copy="skip">跳到正文</a>
+  <header class="site-header" data-site-header>
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="月幕 LunaScene 首页" data-label="homeLabel">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span lang="en">LunaScene</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航" data-label="navLabel">
+        <a href="#features" data-copy="navFeatures">功能</a>
+        <a href="#workflow" data-copy="navWorkflow">工作流</a>
+      </nav>
+      <div class="language-switch" role="group" aria-label="页面语言" data-label="languageLabel" data-languages hidden>
+        <button type="button" lang="zh-CN" data-language="zh-CN" aria-pressed="true">中文</button>
+        <button type="button" lang="en" data-language="en" aria-pressed="false">English</button>
+      </div>
+    </div>
   </header>
-  <main>
-    <h1>月幕</h1>
-    <p class="sub">LunaScene</p>
-    <p class="lead">开源 AI 影像创作工作台。<br>An open-source workbench for creating with AI video.</p>
-    <nav class="links">
-      <a href="https://github.com/BOWLUNA/LunaScene">GitHub</a>
-      <a href="https://bowluna.com">BOWLUNA</a>
-    </nav>
+
+  <main id="top" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title" data-hero>
+      <div class="hero-pin" data-hero-pin>
+        <div class="shell hero-inner">
+          <div class="hero-main">
+            <div class="hero-copy">
+              <p class="hero-category" data-copy="heroCategory">AI 影像创作工作台</p>
+              <h1 id="hero-title">
+                <span class="hero-chinese" lang="zh-CN">月幕</span>
+                <span class="hero-wordmark" lang="en">LunaScene</span>
+              </h1>
+              <p class="hero-description" data-copy="heroDescription">在一张画布上组织 ComfyUI 工作流、图片与视频，用自己的 GPU 实例完成创作。</p>
+              <a class="primary-link" href="#workflow" data-copy="heroAction">看工作流</a>
+            </div>
+
+            <div class="moon-figure" data-moon-figure aria-hidden="true">
+              <div class="moon-grid"></div>
+              <div class="moon-orbit"></div>
+              <div class="moon-fallback"></div>
+              <canvas class="moon-canvas" data-moon></canvas>
+              <div class="moon-crosshair"></div>
+            </div>
+          </div>
+
+          <div class="phase-panel">
+            <div class="phase-caption" data-current-phase="1">
+              <span class="phase-symbol" aria-hidden="true"></span>
+              <div>
+                <p class="phase-caption-label" data-copy="phaseLabel">月相</p>
+                <p class="phase-caption-value">
+                  <span data-phase-name>娥眉月</span><span class="phase-static-full" data-copy="phaseFull">满月</span>
+                </p>
+              </div>
+            </div>
+            <div class="phase-rail" role="group" aria-label="选择月相" data-label="phaseControls" data-phases hidden>
+              <div class="phase-line" aria-hidden="true"></div>
+              <button type="button" data-phase="0" aria-pressed="false" data-copy="phaseNewShort">新月</button>
+              <button type="button" data-phase="0.14" aria-pressed="true" data-copy="phaseCrescentShort">娥眉月</button>
+              <button type="button" data-phase="0.5" aria-pressed="false" data-copy="phaseQuarterShort">上弦月</button>
+              <button type="button" data-phase="0.75" aria-pressed="false" data-copy="phaseGibbousShort">盈凸月</button>
+              <button type="button" data-phase="1" aria-pressed="false" data-copy="phaseFullShort">满月</button>
+            </div>
+            <p class="phase-hint" data-copy="phaseHint">滚动推进月相</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell features" id="features" aria-labelledby="features-title">
+      <div class="section-head">
+        <h2 id="features-title" data-copy="featuresTitle">画布、算力与素材</h2>
+        <p data-copy="featuresIntro">月幕为个人与小团队的 AI 影像创作而设计。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="feature-art feature-art--canvas" aria-hidden="true">
+            <span class="feature-node"><i></i><i></i></span>
+            <span class="feature-wire"></span>
+            <span class="feature-node"><i></i><i></i></span>
+          </div>
+          <div class="feature-copy">
+            <h3 data-copy="featureCanvasTitle">画布与工作流</h3>
+            <p data-copy="featureCanvasBody">把 ComfyUI 工作流放到画布上，连同节点、图片、视频和生成结果一起查看。</p>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="feature-art feature-art--instances" aria-hidden="true">
+            <span class="feature-instance"><i></i><i></i></span>
+            <span class="feature-instance"><i></i><i></i></span>
+            <span class="feature-instance"><i></i><i></i></span>
+          </div>
+          <div class="feature-copy">
+            <h3 data-copy="featureGpuTitle">接入自备 GPU</h3>
+            <p data-copy="featureGpuBody">连接本地或租用的 GPU 实例，在画布上选择要运行工作流的实例。</p>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="feature-art feature-art--media" aria-hidden="true">
+            <span class="feature-media-back"></span>
+            <span class="feature-media-front"><i></i></span>
+          </div>
+          <div class="feature-copy">
+            <h3 data-copy="featureMediaTitle">结果回到项目</h3>
+            <p data-copy="featureMediaBody">在项目里回看生成的影像，把需要的结果下载下来，或留在画布上继续创作。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="workflow" id="workflow" aria-labelledby="workflow-title" data-workflow>
+      <div class="shell workflow-inner">
+        <div class="section-head">
+          <h2 id="workflow-title" data-copy="workflowTitle">从接入到出片</h2>
+        </div>
+        <div class="workflow-layout">
+          <div class="workflow-steps" data-label="workflowSteps" data-workflow-tabs>
+            <a id="step-connect" class="workflow-step" href="#workflow-connect" data-step="connect">
+              <span class="step-number" aria-hidden="true">01</span>
+              <span data-copy="stepConnect">连接实例</span>
+            </a>
+            <a id="step-generate" class="workflow-step" href="#workflow-generate" data-step="generate">
+              <span class="step-number" aria-hidden="true">02</span>
+              <span data-copy="stepGenerate">运行工作流</span>
+            </a>
+            <a id="step-review" class="workflow-step" href="#workflow-review" data-step="review">
+              <span class="step-number" aria-hidden="true">03</span>
+              <span data-copy="stepReview">查看结果</span>
+            </a>
+          </div>
+          <div class="workflow-demo" data-workflow-demo data-active-step="connect">
+            <div class="demo-header">
+              <p data-copy="demoLabel">流程示意</p>
+              <span class="demo-header-mark" aria-hidden="true"></span>
+            </div>
+            <div class="demo-graph" aria-hidden="true">
+              <div class="demo-node" data-node="connect">
+                <span class="demo-icon demo-icon--gpu"></span>
+                <span data-copy="demoInstance">GPU 实例</span>
+              </div>
+              <span class="demo-wire"></span>
+              <div class="demo-node" data-node="generate">
+                <span class="demo-icon demo-icon--flow"></span>
+                <span>ComfyUI</span>
+              </div>
+              <span class="demo-wire"></span>
+              <div class="demo-node" data-node="review">
+                <span class="demo-icon demo-icon--media"></span>
+                <span data-copy="demoProject">项目素材</span>
+              </div>
+            </div>
+            <div class="workflow-panel" id="workflow-connect" data-panel="connect">
+              <p data-copy="descConnect">在月幕里连接已有的 GPU 实例，然后打开该实例上的 ComfyUI 工作流。</p>
+            </div>
+            <div class="workflow-panel" id="workflow-generate" data-panel="generate">
+              <p data-copy="descGenerate">在画布上组织工作流与输入素材，选择实例，提交一次生成。</p>
+            </div>
+            <div class="workflow-panel" id="workflow-review" data-panel="review">
+              <p data-copy="descReview">生成完成后，在项目里回看结果，或下载文件继续编辑。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer>© 2026 BOWLUNA</footer>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="#top" aria-label="月幕 LunaScene 首页" data-label="homeLabel">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span lang="en">LunaScene</span>
+      </a>
+      <a class="studio-link" href="https://bowluna.com" aria-label="前往 BOWLUNA 网站" data-label="studioLabel">BOWLUNA</a>
+    </div>
+  </footer>
 </body>
 </html>
