@@ -145,7 +145,7 @@ main[id], section[id], .workflow-panel[id] { scroll-margin-top: calc(var(--heade
   background: var(--background);
 }
 
-.hero.is-interactive {
+.hero.is-pinned {
   min-height: calc(var(--hero-screen) + clamp(23rem, 72svh, 46rem));
 }
 
@@ -157,7 +157,7 @@ main[id], section[id], .workflow-panel[id] { scroll-margin-top: calc(var(--heade
     linear-gradient(180deg, #100e17 0%, #0d0c13 100%);
 }
 
-.hero.is-interactive .hero-pin {
+.hero.is-pinned .hero-pin {
   position: sticky;
   top: var(--header-height);
 }
@@ -395,6 +395,7 @@ main[id], section[id], .workflow-panel[id] { scroll-margin-top: calc(var(--heade
   color: var(--dim);
   font-size: .8125rem;
   white-space: nowrap;
+  scroll-margin-block: calc(var(--header-height) + .5rem) .5rem;
   cursor: pointer;
   transition: color .2s;
 }
@@ -418,6 +419,7 @@ main[id], section[id], .workflow-panel[id] { scroll-margin-top: calc(var(--heade
 
 .phase-hint { justify-self: end; }
 .hero:not(.is-interactive) .phase-hint { display: none; }
+.hero:not(.is-pinned) .phase-hint { visibility: hidden; }
 
 .features, .workflow-inner { padding-block: clamp(4.75rem, 10vw, 9rem); }
 
@@ -516,11 +518,9 @@ main[id], section[id], .workflow-panel[id] { scroll-margin-top: calc(var(--heade
 .feature-wire { width: 2rem; height: 1px; background: #a991cb; }
 .feature:hover .feature-node:last-child { transform: translateX(4px); }
 
-.feature-art--instances { gap: .45rem; }
-.feature-instance { width: 2.5rem; height: 2.5rem; gap: .25rem; }
-.feature-instance:nth-child(2) { height: 3.5rem; background: #2b1f3c; }
+.feature-instance { width: 3.5rem; height: 3.5rem; gap: .25rem; background: #2b1f3c; }
 .feature-instance i { width: .95rem; height: 1px; background: #a991cb; }
-.feature:hover .feature-instance:nth-child(2) { transform: translateY(-4px); }
+.feature:hover .feature-instance { transform: translateY(-4px); }
 
 .feature-media-back, .feature-media-front {
   position: absolute;
@@ -689,11 +689,25 @@ main[id], section[id], .workflow-panel[id] { scroll-margin-top: calc(var(--heade
 .workflow-panel:focus-visible { outline-offset: -4px; }
 
 .footer-inner {
-  display: flex;
+  display: grid;
   min-height: 6.25rem;
-  justify-content: space-between;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 1rem;
+  gap: .5rem 1rem;
+  padding-block: 1rem 1.5rem;
+}
+
+.footer-license {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.65;
+}
+
+.footer-license a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 
 .studio-link { letter-spacing: .12em; }
@@ -744,8 +758,7 @@ main[id], section[id], .workflow-panel[id] { scroll-margin-top: calc(var(--heade
   .feature-copy { padding: 1rem 1rem 1.1rem 0; }
   .feature-node { width: 2.25rem; height: 2rem; }
   .feature-wire { width: 1rem; }
-  .feature-instance { width: 1.65rem; height: 1.85rem; }
-  .feature-instance:nth-child(2) { height: 2.65rem; }
+  .feature-instance { width: 2.65rem; height: 2.65rem; }
   .workflow-step { min-height: 3.625rem; }
 }
 

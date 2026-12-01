@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d0c13">
-  <meta name="description" content="月幕 LunaScene 是面向个人和小团队的 AI 影像创作工作台。在一张画布上组织 ComfyUI 工作流、图片与视频，用自己的 GPU 实例完成创作。">
+  <meta name="description" content="月幕 LunaScene 的 Alpha 产品预览面向个人与小团队。在画布上组织工作流和影像素材，使用一台已配置的 ComfyUI 实例运行工作流。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="月幕 LunaScene">
-  <meta property="og:description" content="面向个人和小团队的 AI 影像创作工作台。">
+  <meta property="og:description" content="月幕 LunaScene 的 Alpha 产品预览面向个人与小团队。在画布上组织工作流和影像素材，使用一台已配置的 ComfyUI 实例运行工作流。">
   <meta property="og:url" content="https://lunascene.bowluna.com/">
   <title>月幕 LunaScene · AI 影像创作工作台</title>
   <link rel="canonical" href="https://lunascene.bowluna.com/">
@@ -41,12 +41,12 @@
         <div class="shell hero-inner">
           <div class="hero-main">
             <div class="hero-copy">
-              <p class="hero-category" data-copy="heroCategory">AI 影像创作工作台</p>
+              <p class="hero-category" data-copy="heroCategory">AI 影像创作工作台 · Alpha 预览</p>
               <h1 id="hero-title">
                 <span class="hero-chinese" lang="zh-CN">月幕</span>
                 <span class="hero-wordmark" lang="en">LunaScene</span>
               </h1>
-              <p class="hero-description" data-copy="heroDescription">在一张画布上组织 ComfyUI 工作流、图片与视频，用自己的 GPU 实例完成创作。</p>
+              <p class="hero-description" data-copy="heroDescription">在一张画布上组织工作流、图片与视频。连接一台已配置的 ComfyUI 实例，提交工作流并在项目中查看结果。</p>
               <a class="primary-link" href="#workflow" data-copy="heroAction">看工作流</a>
             </div>
 
@@ -86,7 +86,7 @@
     <section class="shell features" id="features" aria-labelledby="features-title">
       <div class="section-head">
         <h2 id="features-title" data-copy="featuresTitle">画布、算力与素材</h2>
-        <p data-copy="featuresIntro">月幕为个人与小团队的 AI 影像创作而设计。</p>
+        <p data-copy="featuresIntro">Alpha 预览面向个人与小团队。运行工作流前，请在 ComfyUI 中准备所需的模型和节点。</p>
       </div>
       <div class="feature-grid">
         <article class="feature">
@@ -97,18 +97,16 @@
           </div>
           <div class="feature-copy">
             <h3 data-copy="featureCanvasTitle">画布与工作流</h3>
-            <p data-copy="featureCanvasBody">把 ComfyUI 工作流放到画布上，连同节点、图片、视频和生成结果一起查看。</p>
+            <p data-copy="featureCanvasBody">在项目画布上打开 ComfyUI 工作流，查看节点并整理输入素材。</p>
           </div>
         </article>
         <article class="feature">
-          <div class="feature-art feature-art--instances" aria-hidden="true">
-            <span class="feature-instance"><i></i><i></i></span>
-            <span class="feature-instance"><i></i><i></i></span>
+          <div class="feature-art" aria-hidden="true">
             <span class="feature-instance"><i></i><i></i></span>
           </div>
           <div class="feature-copy">
-            <h3 data-copy="featureGpuTitle">接入自备 GPU</h3>
-            <p data-copy="featureGpuBody">连接本地或租用的 GPU 实例，在画布上选择要运行工作流的实例。</p>
+            <h3 data-copy="featureGpuTitle">连接 ComfyUI</h3>
+            <p data-copy="featureGpuBody">Alpha 预览支持连接一台已配置的 ComfyUI 实例，由这台实例运行画布提交的工作流。</p>
           </div>
         </article>
         <article class="feature">
@@ -117,8 +115,8 @@
             <span class="feature-media-front"><i></i></span>
           </div>
           <div class="feature-copy">
-            <h3 data-copy="featureMediaTitle">结果回到项目</h3>
-            <p data-copy="featureMediaBody">在项目里回看生成的影像，把需要的结果下载下来，或留在画布上继续创作。</p>
+            <h3 data-copy="featureMediaTitle">查看项目结果</h3>
+            <p data-copy="featureMediaBody">工作流生成结果后，可以在项目中查看可用的图片或视频。</p>
           </div>
         </article>
       </div>
@@ -127,7 +125,7 @@
     <section class="workflow" id="workflow" aria-labelledby="workflow-title" data-workflow>
       <div class="shell workflow-inner">
         <div class="section-head">
-          <h2 id="workflow-title" data-copy="workflowTitle">从接入到出片</h2>
+          <h2 id="workflow-title" data-copy="workflowTitle">从连接实例到查看结果</h2>
         </div>
         <div class="workflow-layout">
           <div class="workflow-steps" data-label="workflowSteps" data-workflow-tabs>
@@ -152,7 +150,7 @@
             <div class="demo-graph" aria-hidden="true">
               <div class="demo-node" data-node="connect">
                 <span class="demo-icon demo-icon--gpu"></span>
-                <span data-copy="demoInstance">GPU 实例</span>
+                <span data-copy="demoInstance">已配置实例</span>
               </div>
               <span class="demo-wire"></span>
               <div class="demo-node" data-node="generate">
@@ -162,17 +160,17 @@
               <span class="demo-wire"></span>
               <div class="demo-node" data-node="review">
                 <span class="demo-icon demo-icon--media"></span>
-                <span data-copy="demoProject">项目素材</span>
+                <span data-copy="demoProject">项目结果</span>
               </div>
             </div>
             <div class="workflow-panel" id="workflow-connect" data-panel="connect">
-              <p data-copy="descConnect">在月幕里连接已有的 GPU 实例，然后打开该实例上的 ComfyUI 工作流。</p>
+              <p data-copy="descConnect">在月幕中连接一台已配置的 ComfyUI 实例，并确认工作流所需的模型和节点已就绪。</p>
             </div>
             <div class="workflow-panel" id="workflow-generate" data-panel="generate">
-              <p data-copy="descGenerate">在画布上组织工作流与输入素材，选择实例，提交一次生成。</p>
+              <p data-copy="descGenerate">在画布上打开工作流、准备输入素材，然后提交给已连接的实例。</p>
             </div>
             <div class="workflow-panel" id="workflow-review" data-panel="review">
-              <p data-copy="descReview">生成完成后，在项目里回看结果，或下载文件继续编辑。</p>
+              <p data-copy="descReview">工作流有可用输出后，回到项目中查看结果。</p>
             </div>
           </div>
         </div>
@@ -187,6 +185,10 @@
         <span lang="en">LunaScene</span>
       </a>
       <a class="studio-link" href="https://bowluna.com" aria-label="前往 BOWLUNA 网站" data-label="studioLabel">BOWLUNA</a>
+      <p class="footer-license">
+        <span data-copy="licenseIntro">月幕自研软件采用</span>
+        <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" lang="en">PolyForm Noncommercial 1.0.0</a><span data-copy="licenseDetails">。第三方组件和模型适用各自的许可。</span>
+      </p>
     </div>
   </footer>
 </body>
