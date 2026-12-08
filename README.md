@@ -2,15 +2,23 @@
 
 The static product homepage for [lunascene.bowluna.com](https://lunascene.bowluna.com), served from the repository root by GitHub Pages. The BOWLUNA studio site is [bowluna.com](https://bowluna.com).
 
-## Product preview · 产品预览
+## 正式上线版 · v0.1.0-rc.1
 
-The Alpha preview connects to one configured ComfyUI instance. The workflow illustration shows how to submit a workflow from the canvas and review its available outputs in the project.
+This site presents `v0.1.0-rc.1`, the current release of LunaScene: an open-source AI image and video canvas with your own compute. One endless canvas holds ComfyUI workflows, images, video, and parameters; you can attach GPUs you own or rent, recover renders by their task receipt, and drive the app through personal MCP or the CLI.
 
-Alpha 预览连接一台已配置的 ComfyUI 实例。首页示意展示如何从画布提交工作流，并在项目中查看可用结果。
+本页对应 `v0.1.0-rc.1` 正式上线版：自主算力的开源 AI 影像画布。一张无限画布组织 ComfyUI 工作流、图片、视频与参数，连接自有或任意租来的 GPU 实例，凭回执取回成片，并支持个人 MCP 与 CLI。
 
-LunaScene’s original software is licensed under [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Third-party components and models are covered by their own licenses.
+- 发行页 · Release: <https://github.com/BOWLUNA/LunaScene/releases/tag/v0.1.0-rc.1>
+- 文档 · Docs: [OVERVIEW](https://github.com/BOWLUNA/LunaScene/blob/main/docs/guide/OVERVIEW.md) / [OVERVIEW.en](https://github.com/BOWLUNA/LunaScene/blob/main/docs/guide/OVERVIEW.en.md)
+- 为什么选月幕 · Why: [WHY](https://github.com/BOWLUNA/LunaScene/blob/main/docs/guide/WHY.md) / [WHY.en](https://github.com/BOWLUNA/LunaScene/blob/main/docs/guide/WHY.en.md)
 
-月幕自研软件采用 [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) 许可。第三方组件和模型适用各自的许可。
+Supported platforms and SHA-256 are listed on the release page. The client roadmap (Windows, Linux, macOS, Android, iOS, HarmonyOS, Xinchuang platforms, mini-programs) is described in the homepage 「为什么」 section; not every client has shipped.
+
+支持平台与 SHA-256 以发行页为准。客户端路线覆盖（Windows、Linux、macOS、Android、iOS、鸿蒙、信创与小程序）见首页「为什么」板块，尚未全部交付。
+
+LunaScene’s original software is licensed under [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0): free for personal and noncommercial use. Third-party components and models are covered by their own licenses.
+
+月幕自研软件采用 [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) 许可，个人与非商业使用免费；第三方组件和模型适用各自的许可。
 
 ## Preview locally
 
@@ -18,6 +26,6 @@ LunaScene’s original software is licensed under [PolyForm Noncommercial 1.0.0]
 python3 -m http.server --bind 127.0.0.1 8080
 ```
 
-Open `http://127.0.0.1:8080/`. Use the phase controls to inspect individual phases. When the hero fits the viewport, scrolling through it also advances the moon. The page starts in Chinese on a fresh visit and remembers the selected language when browser storage is available. With reduced motion enabled it shows a static full moon.
+Open `http://127.0.0.1:8080/`. Use the phase controls to inspect individual phases. When the hero fits the viewport, scrolling through it also advances the moon. The page starts in Chinese on a fresh visit and remembers the selected language when browser storage is available; the language switch also updates `og:title`, `og:description`, `og:locale` and the Chinese/English docs links. With reduced motion enabled it shows a static full moon.
 
-The Instrument Serif webfont is distributed under the [SIL Open Font License](assets/instrument-serif-OFL.txt).
+The Instrument Serif webfont is distributed under the [SIL Open Font License](assets/instrument-serif-OFL.txt). The Open Graph image lives at `assets/social-preview.png` (1280×640).

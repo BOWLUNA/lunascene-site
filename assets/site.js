@@ -2,17 +2,25 @@ import { createMoon } from './moon.js';
 
 const copy = {
   'zh-CN': {
-    title: '月幕 LunaScene · AI 影像创作工作台',
-    description: '月幕 LunaScene 的 Alpha 产品预览面向个人与小团队。在画布上组织工作流和影像素材，使用一台已配置的 ComfyUI 实例运行工作流。',
+    title: '月幕 LunaScene · 开源 AI 影像创作工作台',
+    description: '月幕 LunaScene 是自主算力的开源 AI 影像画布：一张无限画布组织 ComfyUI 工作流、图片与视频，连接自有或租用 GPU，凭回执取回成片，并支持个人 MCP 与 CLI。当前发行 v0.1.0-rc.1。',
     skip: '跳到正文',
     homeLabel: '月幕 LunaScene 首页',
     navLabel: '主导航',
     navFeatures: '功能',
     navWorkflow: '工作流',
+    navWhy: '为什么',
+    navDocs: '文档',
+    navRelease: '发行',
+    navGithub: 'GitHub',
     languageLabel: '页面语言',
-    heroCategory: 'AI 影像创作工作台 · Alpha 预览',
-    heroDescription: '在一张画布上组织工作流、图片与视频。连接一台已配置的 ComfyUI 实例，提交工作流并在项目中查看结果。',
-    heroAction: '看工作流',
+    heroCategory: '自主算力的开源 AI 影像画布',
+    heroSlogan: '让平台追着人走，而不是人追着平台走',
+    heroDescription: '无限画布组织 ComfyUI 工作流、图片、视频与参数，改一版立刻再跑一版；自有显卡或任意租来的 GPU 实例都能接入，没有显卡的笔记本也能经 SSH 调度多台。',
+    heroDownload: '下载 v0.1.0-rc.1',
+    heroGithub: 'GitHub',
+    heroWorkflow: '看工作流',
+    heroScope: '当前发行 v0.1.0-rc.1 提供 Linux x64 运行包；支持平台与 SHA-256 详见发行页。',
     phaseLabel: '月相',
     phaseControls: '选择月相',
     phaseNew: '新月',
@@ -26,41 +34,64 @@ const copy = {
     phaseGibbousShort: '盈凸月',
     phaseFullShort: '满月',
     phaseHint: '滚动推进月相',
-    featuresTitle: '画布、算力与素材',
-    featuresIntro: 'Alpha 预览面向个人与小团队。运行工作流前，请在 ComfyUI 中准备所需的模型和节点。',
+    featuresTitle: '画布、算力、回执与 Agent',
+    featuresIntro: '当前发行 v0.1.0-rc.1 的接入与取片已在自备机器与 AutoDL 租用实例上验证；模型与节点仍由你在 ComfyUI 中准备。',
     featureCanvasTitle: '画布与工作流',
-    featureCanvasBody: '在项目画布上打开 ComfyUI 工作流，查看节点并整理输入素材。',
-    featureGpuTitle: '连接 ComfyUI',
-    featureGpuBody: 'Alpha 预览支持连接一台已配置的 ComfyUI 实例，由这台实例运行画布提交的工作流。',
-    featureMediaTitle: '查看项目结果',
-    featureMediaBody: '工作流生成结果后，可以在项目中查看可用的图片或视频。',
-    workflowTitle: '从连接实例到查看结果',
+    featureCanvasBody: '无限画布组织 ComfyUI 工作流、图片、视频与参数，改一版立刻再跑一版；原生双向同步，随时一键切回原生界面。',
+    featureGpuTitle: '自有与租用 GPU 统筹',
+    featureGpuBody: '连接自有显卡或任意租来的 GPU 实例（如 AutoDL、云主机），没有显卡的笔记本也能经 SSH 调度多台实例。',
+    featureReceiptTitle: '回执取回与离线可续',
+    featureReceiptBody: '每次运行生成独立回执，成片自动收录并可按原任务号找回；设备断开后仍可取回已收录成片，项目可导出重绑续编。',
+    featureAgentTitle: '个人 MCP 与 CLI 驱动',
+    featureAgentBody: '授权范围内由 Agent 直接通过个人 MCP 或 CLI 提交已保存画布，并按回执取回原片。',
+    workflowTitle: '从接入算力到凭回执取回',
     workflowSteps: '工作流步骤',
-    stepConnect: '连接实例',
-    stepGenerate: '运行工作流',
-    stepReview: '查看结果',
+    stepConnect: '接入算力',
+    stepGenerate: '改一版再跑一版',
+    stepReview: '凭回执取回',
     demoLabel: '流程示意',
-    demoInstance: '已配置实例',
-    demoProject: '项目结果',
-    descConnect: '在月幕中连接一台已配置的 ComfyUI 实例，并确认工作流所需的模型和节点已就绪。',
-    descGenerate: '在画布上打开工作流、准备输入素材，然后提交给已连接的实例。',
-    descReview: '工作流有可用输出后，回到项目中查看结果。',
+    demoInstance: '执行实例',
+    demoProject: '回执成片',
+    descConnect: '在管理端配对自有显卡或租用的 GPU 实例；经已验证的 SSH 接入后，工作台即可看到该实例上真实运行的 ComfyUI。',
+    descGenerate: '在画布上打开工作流、准备素材，改一个输入就再跑一版；随时一键切回原生 ComfyUI 界面继续深调。',
+    descReview: '每次运行都有任务回执。成片自动收录，设备断开后仍可按原任务号取回；项目可导出重绑，接着续编。',
+    whyTitle: '让平台追着人走，而不是人追着平台走',
+    whyIntro: '显卡散在本地、租赁平台和云服务器上时，问题不只是「能不能连上」。月幕在提交前查清哪台机器有这张图要用的模型与节点，再把任务交给合适的设备，让结果回到原来的画布。',
+    whyRoadmapLabel: '路线覆盖',
+    whyRoadmap: '客户端路线覆盖 Windows、Linux、macOS、Android、iOS、鸿蒙、信创与小程序，尚未全部交付。',
+    whyLink: '为什么选月幕',
+    footerNavLabel: '站内与仓库入口',
+    footerWhy: '为什么选月幕',
+    footerDocs: '文档',
+    footerRelease: '发行页',
+    footerGithub: 'GitHub 仓库',
     studioLabel: '前往 BOWLUNA 网站',
     licenseIntro: '月幕自研软件采用',
-    licenseDetails: '。第三方组件和模型适用各自的许可。',
+    licenseDetails: ' 许可。个人与非商业使用免费；第三方组件和模型适用各自的许可。',
+    copyright: 'Copyright (c) 2026 BOWLUNA',
+    docsHref: 'https://github.com/BOWLUNA/LunaScene/blob/main/docs/guide/OVERVIEW.md',
+    whyHref: 'https://github.com/BOWLUNA/LunaScene/blob/main/docs/guide/WHY.md',
   },
   en: {
-    title: 'LunaScene · AI image and video workbench',
-    description: 'LunaScene is an AI image and video workbench for individuals and small teams. In the Alpha preview, organize media on a canvas and run workflows on one configured ComfyUI instance.',
+    title: 'LunaScene · Open-source AI image and video canvas',
+    description: 'LunaScene is an open-source AI image and video canvas that runs on compute you own: organize ComfyUI workflows on one endless canvas, attach GPUs you own or rent, recover renders by receipt, and drive it through personal MCP or the CLI. Current release v0.1.0-rc.1.',
     skip: 'Skip to content',
     homeLabel: 'LunaScene home',
     navLabel: 'Main navigation',
     navFeatures: 'Features',
     navWorkflow: 'Workflow',
+    navWhy: 'Why',
+    navDocs: 'Docs',
+    navRelease: 'Release',
+    navGithub: 'GitHub',
     languageLabel: 'Page language',
-    heroCategory: 'AI image and video workbench · Alpha preview',
-    heroDescription: 'Organize workflows, images, and video on one canvas. Connect one configured ComfyUI instance, submit workflows, and review their outputs in the project.',
-    heroAction: 'Explore the workflow',
+    heroCategory: 'Open-source AI image & video canvas with your own compute',
+    heroSlogan: 'Make platforms follow people, not people chase platforms',
+    heroDescription: 'One endless canvas for ComfyUI workflows, images, video, and parameters; revise a take and run the next one immediately. Bring your own card or any rented GPU instance; a laptop without a GPU can orchestrate several over SSH.',
+    heroDownload: 'Download v0.1.0-rc.1',
+    heroGithub: 'GitHub',
+    heroWorkflow: 'See the workflow',
+    heroScope: 'Current release v0.1.0-rc.1 provides a Linux x64 runtime; supported platforms and SHA-256 are listed on the release page.',
     phaseLabel: 'Lunar phase',
     phaseControls: 'Select a lunar phase',
     phaseNew: 'New moon',
@@ -74,59 +105,125 @@ const copy = {
     phaseGibbousShort: 'Gibbous',
     phaseFullShort: 'Full',
     phaseHint: 'Scroll through the phases',
-    featuresTitle: 'A canvas for the whole process',
-    featuresIntro: 'The Alpha preview is for individuals and small teams. Set up the required models and nodes in ComfyUI before running a workflow.',
-    featureCanvasTitle: 'Workflows on the canvas',
-    featureCanvasBody: 'Open a ComfyUI workflow on the project canvas to inspect its nodes and organize input media.',
-    featureGpuTitle: 'Connect ComfyUI',
-    featureGpuBody: 'The Alpha preview connects to one configured ComfyUI instance that runs workflows submitted from the canvas.',
-    featureMediaTitle: 'Review project outputs',
-    featureMediaBody: 'When a workflow produces outputs, review the available images or videos in the project.',
-    workflowTitle: 'From connection to output',
+    featuresTitle: 'Canvas, compute, receipts, and agents',
+    featuresIntro: 'Release v0.1.0-rc.1 has verified attachment and artifact recovery on self-hosted machines and rented AutoDL instances; you still prepare models and nodes in ComfyUI.',
+    featureCanvasTitle: 'Canvas and workflows',
+    featureCanvasBody: 'An endless canvas holds ComfyUI workflows, images, video, and parameters; revise a take and run the next one. Native two-way sync returns you to the real interface in one click.',
+    featureGpuTitle: 'GPUs you own and rent',
+    featureGpuBody: 'Attach your own card or any rented GPU instance such as AutoDL or a cloud host; a laptop without a GPU can orchestrate several instances over SSH.',
+    featureReceiptTitle: 'Receipts and offline recovery',
+    featureReceiptBody: 'Every run issues its own receipt; renders are collected automatically and retrievable by the original task number. Collected renders remain retrievable after a device disconnects, and a project can be exported, rebound, and continued.',
+    featureAgentTitle: 'Personal MCP and CLI',
+    featureAgentBody: 'Within the scope you authorize, an agent submits a saved canvas through personal MCP or the CLI and fetches the original render by receipt.',
+    workflowTitle: 'From attaching compute to recovering the render',
     workflowSteps: 'Workflow steps',
-    stepConnect: 'Connect an instance',
-    stepGenerate: 'Run a workflow',
-    stepReview: 'Review the result',
+    stepConnect: 'Attach compute',
+    stepGenerate: 'Revise and rerun',
+    stepReview: 'Recover by receipt',
     demoLabel: 'Workflow illustration',
-    demoInstance: 'Configured instance',
-    demoProject: 'Project outputs',
-    descConnect: 'Connect one configured ComfyUI instance in LunaScene and check that its workflow models and nodes are ready.',
-    descGenerate: 'Open the workflow on the canvas, prepare its input media, and submit it to the connected instance.',
-    descReview: 'Once the workflow has outputs available, return to the project to review them.',
+    demoInstance: 'Execution instance',
+    demoProject: 'Receipt and render',
+    descConnect: 'Pair a local card or a rented GPU instance from the manager; once attached over verified SSH, the workbench sees the ComfyUI actually running there.',
+    descGenerate: 'Open the workflow on the canvas, prepare its assets, change one input and run the next take; switch back to the native ComfyUI interface whenever you want to tune it deeply.',
+    descReview: 'Every run carries a task receipt. Renders are collected automatically and stay retrievable by the original task number after a device disconnects; export and rebind the project to continue.',
+    whyTitle: 'Make platforms follow people, not people chase platforms',
+    whyIntro: 'Once your GPUs are spread across a local machine, a rental platform, and a cloud server, "can I connect" is no longer the question. LunaScene checks which machine holds the models and nodes this graph needs before you submit, hands the task to the right device, and brings the result back to the same canvas.',
+    whyRoadmapLabel: 'Roadmap',
+    whyRoadmap: 'Client coverage is planned for Windows, Linux, macOS, Android, iOS, HarmonyOS, Xinchuang platforms, and mini-programs; not all of it has shipped.',
+    whyLink: 'Why LunaScene',
+    footerNavLabel: 'Site and repository links',
+    footerWhy: 'Why LunaScene',
+    footerDocs: 'Docs',
+    footerRelease: 'Release page',
+    footerGithub: 'GitHub repository',
     studioLabel: 'Visit the BOWLUNA website',
     licenseIntro: 'LunaScene’s original software is licensed under',
-    licenseDetails: '. Third-party components and models are covered by their own licenses.',
+    licenseDetails: '. It is free for personal and noncommercial use; third-party components and models are covered by their own licenses.',
+    copyright: 'Copyright (c) 2026 BOWLUNA',
+    docsHref: 'https://github.com/BOWLUNA/LunaScene/blob/main/docs/guide/OVERVIEW.en.md',
+    whyHref: 'https://github.com/BOWLUNA/LunaScene/blob/main/docs/guide/WHY.en.md',
   },
 };
+
+const fallbackLanguage = 'zh-CN';
+
+function stringsFor(language) {
+  return copy[language] ?? copy[fallbackLanguage];
+}
+
+function warn(message) {
+  console.warn(`[LunaScene] ${message}`);
+}
+
+// A missing key must never reach the page as "undefined"; skip it and say so.
+function pick(strings, key, origin) {
+  const value = strings[key];
+  if (typeof value !== 'string' || value === '') {
+    warn(`missing copy for "${key}" (${origin})`);
+    return null;
+  }
+  return value;
+}
+
+function setMeta(attribute, name, value) {
+  const node = document.querySelector(`meta[${attribute}="${name}"]`);
+  if (!node) {
+    warn(`missing meta ${attribute}="${name}"`);
+    return;
+  }
+  node.setAttribute('content', value);
+}
 
 function setupLanguage(onChange) {
   const group = document.querySelector('[data-languages]');
   const buttons = [...group.querySelectorAll('[data-language]')];
   const textNodes = document.querySelectorAll('[data-copy]');
   const labels = document.querySelectorAll('[data-label]');
-  const description = document.querySelector('meta[name="description"]');
+  const hrefs = document.querySelectorAll('[data-href]');
   const storageKey = 'lunascene-language';
 
   function select(language) {
     const strings = copy[language];
+    if (!strings) {
+      warn(`unknown language table "${language}"`);
+      return;
+    }
+    const title = pick(strings, 'title', language);
+    const description = pick(strings, 'description', language);
+
     document.documentElement.lang = language;
-    document.title = strings.title;
-    description.content = strings.description;
-    textNodes.forEach(node => { node.textContent = strings[node.dataset.copy]; });
-    labels.forEach(node => { node.setAttribute('aria-label', strings[node.dataset.label]); });
+    if (title) document.title = title;
+    if (description) setMeta('name', 'description', description);
+    if (title) setMeta('property', 'og:title', title);
+    if (description) setMeta('property', 'og:description', description);
+    if (title) setMeta('name', 'twitter:title', title);
+    setMeta('property', 'og:locale', language === 'en' ? 'en_US' : 'zh_CN');
+
+    textNodes.forEach(node => {
+      const value = pick(strings, node.dataset.copy, 'data-copy');
+      if (value) node.textContent = value;
+    });
+    labels.forEach(node => {
+      const value = pick(strings, node.dataset.label, 'data-label');
+      if (value) node.setAttribute('aria-label', value);
+    });
+    hrefs.forEach(node => {
+      const value = pick(strings, node.dataset.href, 'data-href');
+      if (value) node.setAttribute('href', value);
+    });
     buttons.forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.language === language));
     });
     onChange();
   }
 
-  let language = 'zh-CN';
+  let language = fallbackLanguage;
   try {
     if (localStorage.getItem(storageKey) === 'en') language = 'en';
   } catch {
     // The switch also works when browser storage is unavailable.
   }
-  if (language !== 'zh-CN') select(language);
+  if (language !== fallbackLanguage) select(language);
   group.addEventListener('click', event => {
     const button = event.target.closest('[data-language]');
     if (!button) return;
@@ -166,7 +263,6 @@ function setupWorkflow() {
   }
 
   tabList.setAttribute('role', 'tablist');
-  tabList.setAttribute('aria-label', copy[document.documentElement.lang].workflowSteps);
   tabList.setAttribute('aria-orientation', 'vertical');
   tabs.forEach((tab, index) => {
     const panel = panels[index];
@@ -207,7 +303,10 @@ const phaseCaption = document.querySelector('[data-current-phase]');
 const phaseName = phaseCaption.querySelector('[data-phase-name]');
 
 function translatePhase() {
-  phaseName.textContent = copy[document.documentElement.lang][phaseNames[phaseCaption.dataset.currentPhase]];
+  const strings = stringsFor(document.documentElement.lang);
+  const key = phaseNames[phaseCaption.dataset.currentPhase];
+  const value = pick(strings, key, 'phase caption');
+  if (value) phaseName.textContent = value;
 }
 
 function setupMoon() {
