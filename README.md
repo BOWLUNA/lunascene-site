@@ -4,9 +4,9 @@ The static product homepage for [lunascene.bowluna.com](https://lunascene.bowlun
 
 ## 正式上线版 · v0.1.0-rc.1
 
-This site presents `v0.1.0-rc.1`, the current release of LunaScene: an open-source AI image and video canvas with your own compute. One endless canvas holds ComfyUI workflows, images, video, and parameters; you can attach GPUs you own or rent, recover renders by their task receipt, and drive the app through personal MCP or the CLI.
+This site presents `v0.1.0-rc.1`, the current release of LunaScene: a source-available AI image and video canvas with your own compute. One endless canvas holds ComfyUI workflows, images, video, and parameters; you can attach GPUs you own or rent, recover renders by their task receipt, and drive the app through personal MCP or the CLI.
 
-本页对应 `v0.1.0-rc.1` 正式上线版：自主算力的开源 AI 影像画布。一张无限画布组织 ComfyUI 工作流、图片、视频与参数，连接自有或任意租来的 GPU 实例，凭回执取回成片，并支持个人 MCP 与 CLI。
+本页对应 `v0.1.0-rc.1` 正式上线版：自主算力的 AI 影像画布（源码公开，非 OSI 开源许可）。一张无限画布组织 ComfyUI 工作流、图片、视频与参数，连接自有或任意租来的 GPU 实例，凭回执取回成片，并支持个人 MCP 与 CLI。
 
 - 发行页 · Release: <https://github.com/BOWLUNA/LunaScene/releases/tag/v0.1.0-rc.1>
 - 文档 · Docs: [OVERVIEW](https://github.com/BOWLUNA/LunaScene/blob/main/docs/guide/OVERVIEW.md) / [OVERVIEW.en](https://github.com/BOWLUNA/LunaScene/blob/main/docs/guide/OVERVIEW.en.md)

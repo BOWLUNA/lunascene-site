@@ -2,8 +2,8 @@ import { createMoon } from './moon.js';
 
 const copy = {
   'zh-CN': {
-    title: '月幕 LunaScene · 开源 AI 影像创作工作台',
-    description: '月幕 LunaScene 是自主算力的开源 AI 影像画布：一张无限画布组织 ComfyUI 工作流、图片与视频，连接自有或租用 GPU，凭回执取回成片，并支持个人 MCP 与 CLI。当前发行 v0.1.0-rc.1。',
+    title: '月幕 LunaScene · AI 影像创作工作台',
+    description: '月幕 LunaScene 是自主算力的 AI 影像画布（源码公开）：一张无限画布组织 ComfyUI 工作流、图片与视频，连接自有或租用 GPU，凭回执取回成片，并支持个人 MCP 与 CLI。当前发行 v0.1.0-rc.1。',
     skip: '跳到正文',
     homeLabel: '月幕 LunaScene 首页',
     navLabel: '主导航',
@@ -14,7 +14,7 @@ const copy = {
     navRelease: '发行',
     navGithub: 'GitHub',
     languageLabel: '页面语言',
-    heroCategory: '自主算力的开源 AI 影像画布',
+    heroCategory: '自主算力的 AI 影像画布 · 源码公开',
     heroSlogan: '让平台追着人走，而不是人追着平台走',
     heroDescription: '无限画布组织 ComfyUI 工作流、图片、视频与参数，改一版立刻再跑一版；自有显卡或任意租来的 GPU 实例都能接入，没有显卡的笔记本也能经 SSH 调度多台。',
     heroDownload: '下载 v0.1.0-rc.1',
@@ -73,8 +73,8 @@ const copy = {
     whyHref: 'https://github.com/BOWLUNA/LunaScene/blob/main/docs/guide/WHY.md',
   },
   en: {
-    title: 'LunaScene · Open-source AI image and video canvas',
-    description: 'LunaScene is an open-source AI image and video canvas that runs on compute you own: organize ComfyUI workflows on one endless canvas, attach GPUs you own or rent, recover renders by receipt, and drive it through personal MCP or the CLI. Current release v0.1.0-rc.1.',
+    title: 'LunaScene · AI image and video canvas',
+    description: 'LunaScene is a source-available AI image and video canvas that runs on compute you own: organize ComfyUI workflows on one endless canvas, attach GPUs you own or rent, recover renders by receipt, and drive it through personal MCP or the CLI. Current release v0.1.0-rc.1.',
     skip: 'Skip to content',
     homeLabel: 'LunaScene home',
     navLabel: 'Main navigation',
@@ -85,7 +85,7 @@ const copy = {
     navRelease: 'Release',
     navGithub: 'GitHub',
     languageLabel: 'Page language',
-    heroCategory: 'Open-source AI image & video canvas with your own compute',
+    heroCategory: 'Source-available AI image & video canvas with your own compute',
     heroSlogan: 'Make platforms follow people, not people chase platforms',
     heroDescription: 'One endless canvas for ComfyUI workflows, images, video, and parameters; revise a take and run the next one immediately. Bring your own card or any rented GPU instance; a laptop without a GPU can orchestrate several over SSH.',
     heroDownload: 'Download v0.1.0-rc.1',
