@@ -197,6 +197,7 @@ function setupLanguage(onChange) {
     if (title) setMeta('property', 'og:title', title);
     if (description) setMeta('property', 'og:description', description);
     if (title) setMeta('name', 'twitter:title', title);
+    if (description) setMeta('name', 'twitter:description', description);
     setMeta('property', 'og:locale', language === 'en' ? 'en_US' : 'zh_CN');
 
     textNodes.forEach(node => {
