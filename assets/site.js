@@ -1,4 +1,6 @@
 import { createMoon } from './moon.js';
+import { setupMotion } from './motion.js';
+import { createParallax } from './parallax.js';
 
 const copy = {
   'zh-CN': {
@@ -65,6 +67,21 @@ const copy = {
     footerDocs: '文档',
     footerRelease: '发行页',
     footerGithub: 'GitHub 仓库',
+    menuLabel: '菜单',
+    chapterNavLabel: '页面章节',
+    chapterOpen: '开场',
+    chapterPlatforms: '路线',
+    chapterCanvas: '画布',
+    chapterCompute: '算力',
+    chapterReceipt: '回执',
+    chapterAgent: 'Agent',
+    chapterWorkflow: '工作流',
+    chapterWhy: '为什么',
+    statusShipping: '当前发行 · Linux x64',
+    statusPlanned: '规划中',
+    platformHarmony: '鸿蒙',
+    platformXinchuang: '信创',
+    platformMini: '小程序',
     studioLabel: '前往 BOWLUNA 网站',
     licenseIntro: '月幕自研软件采用',
     licenseDetails: ' 许可。个人与非商业使用免费；第三方组件和模型适用各自的许可。',
@@ -136,6 +153,21 @@ const copy = {
     footerDocs: 'Docs',
     footerRelease: 'Release page',
     footerGithub: 'GitHub repository',
+    menuLabel: 'Menu',
+    chapterNavLabel: 'Page chapters',
+    chapterOpen: 'Opening',
+    chapterPlatforms: 'Roadmap',
+    chapterCanvas: 'Canvas',
+    chapterCompute: 'Compute',
+    chapterReceipt: 'Receipt',
+    chapterAgent: 'Agent',
+    chapterWorkflow: 'Workflow',
+    chapterWhy: 'Why',
+    statusShipping: 'Shipping · Linux x64',
+    statusPlanned: 'Planned',
+    platformHarmony: 'HarmonyOS',
+    platformXinchuang: 'Xinchuang',
+    platformMini: 'Mini-programs',
     studioLabel: 'Visit the BOWLUNA website',
     licenseIntro: 'LunaScene’s original software is licensed under',
     licenseDetails: '. It is free for personal and noncommercial use; third-party components and models are covered by their own licenses.',
@@ -260,7 +292,7 @@ function setupWorkflow() {
   function selectFromLocation() {
     const tab = tabs.find(item => item.hash === window.location.hash);
     select(tab ?? tabs[0]);
-    if (tab) document.getElementById(tab.hash.slice(1)).scrollIntoView();
+    if (tab && !window.__lunasceneWorkflowScroll) document.getElementById(tab.hash.slice(1)).scrollIntoView();
   }
 
   tabList.setAttribute('role', 'tablist');
@@ -276,6 +308,7 @@ function setupWorkflow() {
       if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       activate(tab);
+      window.__lunasceneWorkflowScroll?.(tab.dataset.step);
     });
     tab.addEventListener('keydown', event => {
       let next;
@@ -293,6 +326,10 @@ function setupWorkflow() {
     });
   });
   window.addEventListener('hashchange', selectFromLocation);
+  workflow.__selectStep = (name) => {
+    const tab = tabs.find(item => item.dataset.step === name);
+    if (tab && tab.getAttribute('aria-selected') !== 'true') select(tab);
+  };
   selectFromLocation();
 }
 
@@ -327,6 +364,7 @@ function setupMoon() {
   let renderer;
   let visible = true;
   let pinned = false;
+  let drivenProgress = null;
   let animationFrame = 0;
   let needResize = true;
   let start = 0;
@@ -373,8 +411,21 @@ function setupMoon() {
     animationFrame = 0;
   }
 
+  hero.__setMoonProgress = (progress) => {
+    drivenProgress = progress;
+    visible = true;
+    requestPaint(true);
+  };
+
   function measure() {
     if (!renderer || reduced.matches) return;
+    if (hero.__gsapDrivesPhase) {
+      pinned = false;
+      hero.classList.remove('is-pinned');
+      needResize = true;
+      requestPaint();
+      return;
+    }
 
     const fits = pin.offsetHeight + header.offsetHeight <= document.documentElement.clientHeight;
     if (pinned && !fits) flowPhase = phase;
@@ -397,11 +448,14 @@ function setupMoon() {
     }
     const delta = lastPaint ? Math.min(now - lastPaint, 50) : frameInterval;
     const easing = 1 - Math.exp(-delta / 75);
-    const scroll = pinned ? clamp((window.scrollY - start) / distance, 0, 1) : 0;
+    const driving = pinned || drivenProgress != null;
+    const scroll = drivenProgress == null
+      ? (pinned ? clamp((window.scrollY - start) / distance, 0, 1) : 0)
+      : drivenProgress;
     const complete = scroll > 0.997;
     if (scroll > 0.003) showNewMoon = false;
     let targetPhase = flowPhase;
-    if (pinned) targetPhase = showNewMoon ? 0 : openingPhase + scroll * (1 - openingPhase);
+    if (driving) targetPhase = showNewMoon ? 0 : openingPhase + scroll * (1 - openingPhase);
     if (complete) targetPhase = 1;
     const phaseDelta = targetPhase - phase;
     phase = complete || Math.abs(phaseDelta) < 0.001 ? targetPhase : phase + phaseDelta * easing;
@@ -414,7 +468,7 @@ function setupMoon() {
     elapsed += delta / 1000;
     renderer.draw(phase, elapsed, drawnX, drawnY);
     figure.classList.add('has-canvas');
-    updateRail(pinned ? phase : flowPhase);
+    updateRail(pinned || drivenProgress != null ? phase : flowPhase);
     lastPaint = now;
     const moving = Math.abs(phase - targetPhase) >= 0.001;
     const followingPointer = Math.abs(drawnX - pointerX) > 0.01 || Math.abs(drawnY - pointerY) > 0.01;
@@ -441,7 +495,10 @@ function setupMoon() {
     const button = event.target.closest('[data-phase]');
     if (!button) return;
     const next = Number(button.dataset.phase);
-    if (pinned) {
+    if (hero.__gsapDrivesPhase && window.__lunasceneMoonScroll) {
+      showNewMoon = next === 0;
+      window.__lunasceneMoonScroll(next);
+    } else if (pinned) {
       showNewMoon = next === 0;
       const scroll = clamp((next - openingPhase) / (1 - openingPhase), 0, 1);
       window.scrollTo(0, start + distance * scroll);
@@ -491,6 +548,42 @@ function setupMoon() {
   syncMotion();
 }
 
-setupLanguage(translatePhase);
+function setupMenu() {
+  const header = document.querySelector('[data-site-header]');
+  const toggle = document.querySelector('[data-nav-toggle]');
+  const nav = document.querySelector('#site-nav');
+  if (!header || !toggle || !nav) return;
+
+  function closeMenu() {
+    header.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+
+  toggle.addEventListener('click', () => {
+    const open = header.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open && window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.gsap.fromTo(nav, { autoAlpha: 0, y: -8 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power2.out' });
+    }
+  });
+  header.addEventListener('click', event => {
+    if (event.target.closest('.site-nav a')) closeMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeMenu();
+  });
+  document.addEventListener('click', event => {
+    if (!header.classList.contains('is-open') || header.contains(event.target)) return;
+    closeMenu();
+  });
+}
+
+setupLanguage(() => {
+  translatePhase();
+  document.dispatchEvent(new CustomEvent('lunascene-language'));
+});
 setupWorkflow();
 setupMoon();
+setupMenu();
+setupMotion();
+createParallax();
