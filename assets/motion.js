@@ -19,7 +19,7 @@ function scrollTo(target, offsetY) {
 
 function bindInPageLinks(header) {
   document.querySelectorAll('a[href^="#"]').forEach(link => {
-    if (link.dataset.step) return;
+    if (link.dataset.step || link.classList.contains('skip-link')) return;
     link.addEventListener('click', event => {
       if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
