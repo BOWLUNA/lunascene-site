@@ -1260,6 +1260,13 @@ main[id], .workflow-panel[id] { scroll-margin-top: calc(var(--header-height) + 1
   .chapter-nav { display: none; }
 }
 
+@media (min-width: 761px) and (max-width: 950px) {
+  .header-inner { width: calc(100% - 2rem); gap: .5rem; }
+  .site-nav { gap: .25rem; }
+  .site-nav > a, .nav-group > a { padding-inline: .5rem; }
+  .site-nav > a::after, .nav-group > a::after { inset-inline: .5rem; }
+}
+
 @media (max-width: 760px) {
   :root {
     --header-height: 4rem;
