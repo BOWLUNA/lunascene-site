@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131313">
+  <meta name="color-scheme" content="dark">
+  <title>Linux x64 启动指南 · LunaScene v0.1.0-rc.1</title>
+  <meta name="description" content="用 Node.js 22.22.0 和 Bash 启动本机工作台。打开画布无需 GPU。">
+  <link rel="canonical" href="https://lunascene.bowluna.com/guide/">
+  <link rel="alternate" hreflang="zh-CN" href="https://lunascene.bowluna.com/guide/">
+  <link rel="alternate" hreflang="en" href="https://lunascene.bowluna.com/guide/en/">
+  <script src="/assets/theme.js"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=rc1.2">
+  <link rel="stylesheet" href="/assets/guide.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/" aria-label="月幕 LunaScene 首页"><span lang="zh-CN">月幕</span><span lang="en">LunaScene</span></a>
+    <a href="/guide/en/" lang="en" hreflang="en">English</a>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="浅色主题" aria-pressed="false">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.9 13.4A8.9 8.9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/>
+          </svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3"/>
+          </svg>
+        </button>
+  </header>
+  <main>
+    <h1>Linux x64 启动指南</h1>
+    <p>用 Node.js 22.22.0 和 Bash 启动本机工作台。打开画布无需 GPU。</p>
+    <section>
+      <h2>下载标准运行包和校验文件</h2>
+      <p>把这两个文件放进同一个空目录，保留原文件名。在该目录打开终端，使用普通用户账户运行命令。</p>
+      <div class="release-actions">
+        <a class="primary-link" href="/downloads/v0.1.0-rc.1/LunaScene-0.1.0-rc.1-runtime.tar.gz" download>下载运行包 · v0.1.0-rc.1</a>
+        <a class="secondary-link" href="/downloads/v0.1.0-rc.1/SHA256SUMS.txt" download>SHA256SUMS.txt</a>
+      </div>
+      <p>运行包大小为 8,653,498 字节。请核对 SHA-256。</p>
+      <code class="release-digest">d2ba488b84f4be20dddd2308cecd51a357a0f5aaa209cb11e044f363f1b134f7</code>
+    </section>
+    <section>
+      <h2>核验并解压</h2>
+      <p>首次使用时运行一次。核验通过后，最后一行应为 <code>0.1.0-rc.1</code>。</p>
+      <pre tabindex="0"><code id="verify">(
+  set -eu
+  umask 077
+  node --version
+  file=LunaScene-0.1.0-rc.1-runtime.tar.gz
+  hash=d2ba488b84f4be20dddd2308cecd51a357a0f5aaa209cb11e044f363f1b134f7
+  if [ "$(cat SHA256SUMS.txt)" != "$hash  $file" ]; then
+    echo "SHA256SUMS.txt mismatch"
+    exit 1
+  fi
+  sha256sum -c SHA256SUMS.txt
+  mkdir workbench
+  tar -xzf "$file" -C workbench
+  cd workbench/lunascene-runtime-*/
+  sha256sum --quiet -c SHA256SUMS
+  check=release/deploy/release-preflight.mjs
+  node "$check" --directory "$PWD" --verify-checksums
+  node "$check" --distribution \
+    --directory "$PWD/release" --manifest "$PWD/manifest.json" \
+    --commit "${PWD##*-}"
+  node release/packages/cli/lunascene.mjs --version
+)</code></pre>
+      <p>若校验失败，停止操作，在新目录中重新下载并核对两个文件。若已有 <code>workbench</code> 目录，请保留原目录，另选空目录试用。</p>
+    </section>
+    <section>
+      <h2>打开本机工作台</h2>
+      <p>在同一个下载目录运行。保持终端打开，用本机浏览器访问输出中的回环地址。每次启动时端口可能变化。</p>
+      <pre tabindex="0"><code id="start">(
+  set -eu
+  umask 077
+  export LUNASCENE_SETTINGS_STATE_DIR="$PWD/state"
+  export LUNASCENE_SETTINGS_PROJECT_ROOT="$PWD/projects"
+  mkdir -p state projects
+  cd workbench/lunascene-runtime-*/release
+  exec node packages/cli/lunascene.mjs serve --port 0 --json
+)</code></pre>
+      <p>按 <kbd>Ctrl</kbd> + <kbd>C</kbd> 停止。下次只需在同一目录再运行本节命令。关闭工作台后，一并备份这里的 <code>state</code> 和 <code>projects</code> 目录。试用时不要指向现有项目的唯一副本。</p>
+    </section>
+    <section>
+      <h2>开始创作</h2>
+      <p>生成影像需另备算力、ComfyUI、节点和模型。连接自己的实例后，在画布打开工作流，检查模型和节点，保存修改，再提交任务。记下任务号，等原片进入素材库后再释放设备。</p>
+      <p>访问原生 ComfyUI 时请使用本机工作台。管理端位于另一台电脑时，先配置 SSH 端口转发。</p>
+    </section>
+  </main>
+  <footer>
+    <a href="/#workflow">查看工作流</a>
+    <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" lang="en">PolyForm Noncommercial 1.0.0</a>
+  </footer>
+</body>
+</html>

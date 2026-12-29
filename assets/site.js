@@ -5,24 +5,24 @@ import { createParallax } from './parallax.js';
 const copy = {
   'zh-CN': {
     title: '月幕 LunaScene · AI 影像创作工作台',
-    description: '月幕 LunaScene 是自主算力的 AI 影像画布（源码公开）：一张无限画布组织 ComfyUI 工作流、图片与视频，连接自有或租用 GPU，凭回执取回成片，并支持个人 MCP 与 CLI。当前发行 v0.1.0-rc.1。',
+    description: '月幕 LunaScene 是自主算力的 AI 影像画布，可组织 ComfyUI 工作流、连接自有或租用的 GPU、凭回执取回成片，并支持个人 MCP 与 CLI。可下载 Linux x64 标准运行包 v0.1.0-rc.1。',
+    imageAlt: '月幕 LunaScene — 自主算力的 AI 影像画布',
     skip: '跳到正文',
     homeLabel: '月幕 LunaScene 首页',
     navLabel: '主导航',
     navFeatures: '功能',
     navWorkflow: '工作流',
     navWhy: '为什么',
-    navDocs: '文档',
-    navRelease: '发行',
-    navGithub: 'GitHub',
+    navRelease: '下载',
+    download: '下载 Linux 版',
+    guide: '启动指南',
+    checksum: '下载校验文件',
+    checkDetails: '查看校验值',
     languageLabel: '页面语言',
-    heroCategory: '自主算力的 AI 影像画布 · 源码公开',
+    heroCategory: '自主算力的 AI 影像画布',
     heroSlogan: '让平台追着人走，而不是人追着平台走',
-    heroDescription: '无限画布组织 ComfyUI 工作流、图片、视频与参数，改一版立刻再跑一版；自有显卡或任意租来的 GPU 实例都能接入，没有显卡的笔记本也能经 SSH 调度多台。',
-    heroDownload: '下载 v0.1.0-rc.1',
-    heroGithub: 'GitHub',
-    heroWorkflow: '看工作流',
-    heroScope: '当前发行 v0.1.0-rc.1 提供 Linux x64 运行包；支持平台与 SHA-256 详见发行页。',
+    heroDescription: '把 ComfyUI 工作流、图片、视频和参数放在一张无限画布上。用本机显卡创作，也可以从笔记本经 SSH 连接已配对的 GPU 实例。',
+    heroScope: 'Linux x64 · v0.1.0-rc.1 · 8.25 MiB',
     phaseLabel: '月相',
     phaseControls: '选择月相',
     phaseNew: '新月',
@@ -37,13 +37,13 @@ const copy = {
     phaseFullShort: '满月',
     phaseHint: '滚动推进月相',
     featuresTitle: '画布、算力、回执与 Agent',
-    featuresIntro: '当前发行 v0.1.0-rc.1 的接入与取片已在自备机器与 AutoDL 租用实例上验证；模型与节点仍由你在 ComfyUI 中准备。',
+    featuresIntro: '工作台连接你的 ComfyUI 实例。请在实例上准备工作流所需的模型与节点。',
     featureCanvasTitle: '画布与工作流',
-    featureCanvasBody: '无限画布组织 ComfyUI 工作流、图片、视频与参数，改一版立刻再跑一版；原生双向同步，随时一键切回原生界面。',
+    featureCanvasBody: '在无限画布上整理 ComfyUI 工作流、图片、视频与参数。打开原生界面继续编辑，回到画布前先确认同步状态。',
     featureGpuTitle: '自有与租用 GPU 统筹',
-    featureGpuBody: '连接自有显卡或任意租来的 GPU 实例（如 AutoDL、云主机），没有显卡的笔记本也能经 SSH 调度多台实例。',
-    featureReceiptTitle: '回执取回与离线可续',
-    featureReceiptBody: '每次运行生成独立回执，成片自动收录并可按原任务号找回；设备断开后仍可取回已收录成片，项目可导出重绑续编。',
+    featureGpuBody: '连接自有显卡或支持 SSH 的租用实例。运行前先检查目标实例的节点、模型与可用状态。',
+    featureReceiptTitle: '按任务号取回成片',
+    featureReceiptBody: '回执记录提交的版本和产物。设备断开后，只要工作台和素材库可用且你仍有读取权限，就能按原任务号取回已收录的成片。',
     featureAgentTitle: '个人 MCP 与 CLI 驱动',
     featureAgentBody: '授权范围内由 Agent 直接通过个人 MCP 或 CLI 提交已保存画布，并按回执取回原片。',
     workflowTitle: '从接入算力到凭回执取回',
@@ -55,18 +55,20 @@ const copy = {
     demoInstance: '执行实例',
     demoProject: '回执成片',
     descConnect: '在管理端配对自有显卡或租用的 GPU 实例；经已验证的 SSH 接入后，工作台即可看到该实例上真实运行的 ComfyUI。',
-    descGenerate: '在画布上打开工作流、准备素材，改一个输入就再跑一版；随时一键切回原生 ComfyUI 界面继续深调。',
-    descReview: '每次运行都有任务回执。成片自动收录，设备断开后仍可按原任务号取回；项目可导出重绑，接着续编。',
+    descGenerate: '在画布上准备素材，调整输入并再次运行。也可以从本机工作台打开原生 ComfyUI，细调节点参数。',
+    descReview: '等工作台收录成片后再释放设备。只要素材库可用且你有读取权限，就能在工作台按原任务号取回原片。',
     whyTitle: '让平台追着人走，而不是人追着平台走',
     whyIntro: '显卡散在本地、租赁平台和云服务器上时，问题不只是「能不能连上」。月幕在提交前查清哪台机器有这张图要用的模型与节点，再把任务交给合适的设备，让结果回到原来的画布。',
     whyRoadmapLabel: '路线覆盖',
-    whyRoadmap: '客户端路线覆盖 Windows、Linux、macOS、Android、iOS、鸿蒙、信创与小程序，尚未全部交付。',
-    whyLink: '为什么选月幕',
-    footerNavLabel: '站内与仓库入口',
+    whyRoadmap: '客户端路线覆盖 Windows、Linux、macOS、Android、iOS、鸿蒙、信创与小程序。',
+    whyLink: '查看路线',
+    releaseTitle: '下载与校验',
+    releaseAvailability: 'Linux x64 标准运行包 · v0.1.0-rc.1',
+    releaseScope: '含工作台网页和命令行工具。使用 Node.js 22.22.0 即可在本机打开。生成影像需另备 ComfyUI、模型和算力。',
+    releaseNative: '从本机工作台打开原生 ComfyUI。管理端在另一台电脑上时，需先配置 SSH 端口转发。远程 HTTPS 页面无法直接打开原生界面。',
+    releaseVerify: '文件大小为 8,653,498 字节。解压前请核对 SHA-256。',
+    footerNavLabel: '页脚导航',
     footerWhy: '为什么选月幕',
-    footerDocs: '文档',
-    footerRelease: '发行页',
-    footerGithub: 'GitHub 仓库',
     menuLabel: '菜单',
     chapterNavLabel: '页面章节',
     chapterOpen: '开场',
@@ -77,7 +79,7 @@ const copy = {
     chapterAgent: 'Agent',
     chapterWorkflow: '工作流',
     chapterWhy: '为什么',
-    statusShipping: '当前发行 · Linux x64',
+    statusLinux: 'Linux x64 · RC1 可下载',
     statusPlanned: '规划中',
     platformHarmony: '鸿蒙',
     platformXinchuang: '信创',
@@ -86,29 +88,27 @@ const copy = {
     licenseIntro: '月幕自研软件采用',
     licenseDetails: ' 许可。个人与非商业使用免费；第三方组件和模型适用各自的许可。',
     copyright: 'Copyright (c) 2026 BOWLUNA',
-    docsHref: 'https://github.com/BOWLUNA/LunaScene/blob/main/docs/guide/OVERVIEW.md',
-    whyHref: 'https://github.com/BOWLUNA/LunaScene/blob/main/docs/guide/WHY.md',
   },
   en: {
     title: 'LunaScene · AI image and video canvas',
-    description: 'LunaScene is a source-available AI image and video canvas that runs on compute you own: organize ComfyUI workflows on one endless canvas, attach GPUs you own or rent, recover renders by receipt, and drive it through personal MCP or the CLI. Current release v0.1.0-rc.1.',
+    description: 'LunaScene is an AI image and video canvas for GPUs you own or rent. Organize ComfyUI workflows, recover renders by receipt, and use personal MCP or the CLI. Download v0.1.0-rc.1 for Linux x64.',
+    imageAlt: 'LunaScene · AI image and video canvas with your own compute',
     skip: 'Skip to content',
     homeLabel: 'LunaScene home',
     navLabel: 'Main navigation',
     navFeatures: 'Features',
     navWorkflow: 'Workflow',
     navWhy: 'Why',
-    navDocs: 'Docs',
-    navRelease: 'Release',
-    navGithub: 'GitHub',
+    navRelease: 'Download',
+    download: 'Download for Linux',
+    guide: 'Start guide',
+    checksum: 'Get checksums',
+    checkDetails: 'Verify download',
     languageLabel: 'Page language',
-    heroCategory: 'Source-available AI image & video canvas with your own compute',
+    heroCategory: 'AI image and video canvas with your own compute',
     heroSlogan: 'Make platforms follow people, not people chase platforms',
-    heroDescription: 'One endless canvas for ComfyUI workflows, images, video, and parameters; revise a take and run the next one immediately. Bring your own card or any rented GPU instance; a laptop without a GPU can orchestrate several over SSH.',
-    heroDownload: 'Download v0.1.0-rc.1',
-    heroGithub: 'GitHub',
-    heroWorkflow: 'See the workflow',
-    heroScope: 'Current release v0.1.0-rc.1 provides a Linux x64 runtime; supported platforms and SHA-256 are listed on the release page.',
+    heroDescription: 'Keep ComfyUI workflows, images, video and settings on one canvas. Use a local GPU or connect a laptop to a paired GPU instance over SSH.',
+    heroScope: 'Linux x64 · v0.1.0-rc.1 · 8.25 MiB',
     phaseLabel: 'Lunar phase',
     phaseControls: 'Select a lunar phase',
     phaseNew: 'New moon',
@@ -123,13 +123,13 @@ const copy = {
     phaseFullShort: 'Full',
     phaseHint: 'Scroll through the phases',
     featuresTitle: 'Canvas, compute, receipts, and agents',
-    featuresIntro: 'Release v0.1.0-rc.1 has verified attachment and artifact recovery on self-hosted machines and rented AutoDL instances; you still prepare models and nodes in ComfyUI.',
+    featuresIntro: 'The workbench connects to your ComfyUI instances. Prepare the models and nodes each workflow needs on those instances.',
     featureCanvasTitle: 'Canvas and workflows',
-    featureCanvasBody: 'An endless canvas holds ComfyUI workflows, images, video, and parameters; revise a take and run the next one. Native two-way sync returns you to the real interface in one click.',
+    featureCanvasBody: 'Organize ComfyUI workflows, images, videos and settings on an infinite canvas. Edit in native ComfyUI and check the sync status before returning.',
     featureGpuTitle: 'GPUs you own and rent',
-    featureGpuBody: 'Attach your own card or any rented GPU instance such as AutoDL or a cloud host; a laptop without a GPU can orchestrate several instances over SSH.',
-    featureReceiptTitle: 'Receipts and offline recovery',
-    featureReceiptBody: 'Every run issues its own receipt; renders are collected automatically and retrievable by the original task number. Collected renders remain retrievable after a device disconnects, and a project can be exported, rebound, and continued.',
+    featureGpuBody: 'Connect a local GPU or a rented instance with SSH access. Before each run, check the target’s nodes, models and availability.',
+    featureReceiptTitle: 'Retrieve renders by task ID',
+    featureReceiptBody: 'The receipt identifies the revision and its outputs. After disconnecting the device, use the original task ID to retrieve collected files while the workbench and library are available and you have read access.',
     featureAgentTitle: 'Personal MCP and CLI',
     featureAgentBody: 'Within the scope you authorize, an agent submits a saved canvas through personal MCP or the CLI and fetches the original render by receipt.',
     workflowTitle: 'From attaching compute to recovering the render',
@@ -141,18 +141,20 @@ const copy = {
     demoInstance: 'Execution instance',
     demoProject: 'Receipt and render',
     descConnect: 'Pair a local card or a rented GPU instance from the manager; once attached over verified SSH, the workbench sees the ComfyUI actually running there.',
-    descGenerate: 'Open the workflow on the canvas, prepare its assets, change one input and run the next take; switch back to the native ComfyUI interface whenever you want to tune it deeply.',
-    descReview: 'Every run carries a task receipt. Renders are collected automatically and stay retrievable by the original task number after a device disconnects; export and rebind the project to continue.',
+    descGenerate: 'Prepare assets on the canvas, adjust an input and run another take. Open native ComfyUI from the local workbench to fine-tune node settings.',
+    descReview: 'Wait for the workbench to collect the render before releasing the device. With read access to the library, use the original task ID in the workbench to retrieve the file.',
     whyTitle: 'Make platforms follow people, not people chase platforms',
     whyIntro: 'Once your GPUs are spread across a local machine, a rental platform, and a cloud server, "can I connect" is no longer the question. LunaScene checks which machine holds the models and nodes this graph needs before you submit, hands the task to the right device, and brings the result back to the same canvas.',
     whyRoadmapLabel: 'Roadmap',
-    whyRoadmap: 'Client coverage is planned for Windows, Linux, macOS, Android, iOS, HarmonyOS, Xinchuang platforms, and mini-programs; not all of it has shipped.',
-    whyLink: 'Why LunaScene',
-    footerNavLabel: 'Site and repository links',
+    whyRoadmap: 'The client roadmap covers Windows, Linux, macOS, Android, iOS, HarmonyOS, Xinchuang platforms, and mini-programs.',
+    whyLink: 'See the roadmap',
+    releaseTitle: 'Download and verify',
+    releaseAvailability: 'Linux x64 standard runtime · v0.1.0-rc.1',
+    releaseScope: 'Includes the web workbench and CLI. Open it locally with Node.js 22.22.0. Rendering requires your own ComfyUI installation, models and compute.',
+    releaseNative: 'Open native ComfyUI from the local workbench. If Manager runs on another computer, configure SSH port forwarding first. The remote HTTPS page cannot open the native editor directly.',
+    releaseVerify: 'The file is 8,653,498 bytes. Check its SHA-256 before extracting.',
+    footerNavLabel: 'Footer navigation',
     footerWhy: 'Why LunaScene',
-    footerDocs: 'Docs',
-    footerRelease: 'Release page',
-    footerGithub: 'GitHub repository',
     menuLabel: 'Menu',
     chapterNavLabel: 'Page chapters',
     chapterOpen: 'Opening',
@@ -163,7 +165,7 @@ const copy = {
     chapterAgent: 'Agent',
     chapterWorkflow: 'Workflow',
     chapterWhy: 'Why',
-    statusShipping: 'Shipping · Linux x64',
+    statusLinux: 'Linux x64 · RC1 available',
     statusPlanned: 'Planned',
     platformHarmony: 'HarmonyOS',
     platformXinchuang: 'Xinchuang',
@@ -172,8 +174,6 @@ const copy = {
     licenseIntro: 'LunaScene’s original software is licensed under',
     licenseDetails: '. It is free for personal and noncommercial use; third-party components and models are covered by their own licenses.',
     copyright: 'Copyright (c) 2026 BOWLUNA',
-    docsHref: 'https://github.com/BOWLUNA/LunaScene/blob/main/docs/guide/OVERVIEW.en.md',
-    whyHref: 'https://github.com/BOWLUNA/LunaScene/blob/main/docs/guide/WHY.en.md',
   },
 };
 
@@ -211,7 +211,6 @@ function setupLanguage(onChange) {
   const buttons = [...group.querySelectorAll('[data-language]')];
   const textNodes = document.querySelectorAll('[data-copy]');
   const labels = document.querySelectorAll('[data-label]');
-  const hrefs = document.querySelectorAll('[data-href]');
   const storageKey = 'lunascene-language';
 
   function select(language) {
@@ -222,12 +221,14 @@ function setupLanguage(onChange) {
     }
     const title = pick(strings, 'title', language);
     const description = pick(strings, 'description', language);
+    const imageAlt = pick(strings, 'imageAlt', language);
 
     document.documentElement.lang = language;
     if (title) document.title = title;
     if (description) setMeta('name', 'description', description);
     if (title) setMeta('property', 'og:title', title);
     if (description) setMeta('property', 'og:description', description);
+    if (imageAlt) setMeta('property', 'og:image:alt', imageAlt);
     if (title) setMeta('name', 'twitter:title', title);
     if (description) setMeta('name', 'twitter:description', description);
     setMeta('property', 'og:locale', language === 'en' ? 'en_US' : 'zh_CN');
@@ -236,13 +237,12 @@ function setupLanguage(onChange) {
       const value = pick(strings, node.dataset.copy, 'data-copy');
       if (value) node.textContent = value;
     });
+    document.querySelectorAll('a[data-copy="guide"]').forEach(link => {
+      link.href = language === 'en' ? '/guide/en/' : '/guide/';
+    });
     labels.forEach(node => {
       const value = pick(strings, node.dataset.label, 'data-label');
       if (value) node.setAttribute('aria-label', value);
-    });
-    hrefs.forEach(node => {
-      const value = pick(strings, node.dataset.href, 'data-href');
-      if (value) node.setAttribute('href', value);
     });
     buttons.forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.language === language));

@@ -1,0 +1,65 @@
+:root {
+  --measure: 46rem;
+  --gap: 1rem;
+  --section-gap: clamp(2rem, 5vw, 3.5rem);
+  --target: 2.75rem;
+  --title: clamp(1.875rem, 5vw, 3.25rem);
+  --subhead: clamp(1.25rem, 3vw, 1.625rem);
+  --small: .9375rem;
+  --code: .875rem;
+  --curve: .75rem;
+  --code-font: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+body {
+  width: min(calc(100% - 2 * var(--gutter)), var(--measure));
+  margin-inline: auto;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  scrollbar-color: var(--stroke) var(--canvas);
+}
+
+::selection { background: var(--accent); color: var(--accent-ink); }
+header, footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap);
+  padding-block: var(--gap);
+  font-size: var(--small);
+}
+header { border-bottom: 1px solid var(--line); }
+header .brand { margin-inline-end: auto; font-size: var(--subhead); }
+header [hreflang], footer a {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--target);
+  min-height: var(--target);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+header [hreflang]:hover, footer a:hover { color: var(--accent-hover); }
+footer { border-top: 1px solid var(--line); justify-content: space-between; }
+main { padding-block: var(--section-gap); }
+h1, h2 { line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: var(--title); font-weight: 620; }
+h2 { font-size: var(--subhead); font-weight: 600; }
+section { margin-block-start: var(--section-gap); }
+p { margin-block-start: var(--gap); color: var(--muted); text-wrap: pretty; }
+code, kbd { color: var(--ink); font: var(--code)/1.65 var(--code-font); }
+pre {
+  padding: var(--gap);
+  margin: var(--gap) 0 0;
+  border-radius: var(--curve);
+  background: var(--raised);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.release-actions { margin-block-start: var(--gap); }
+.release-actions a { border-color: var(--stroke); }
+@media (max-width: 23rem) {
+  header { gap: calc(var(--gap) / 2); }
+  header .brand { gap: calc(var(--gap) / 3); }
+}

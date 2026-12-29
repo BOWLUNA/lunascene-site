@@ -1,0 +1,2 @@
+downloads/**/SHA256SUMS.txt text eol=lf
+downloads/**/*.tar.gz binary

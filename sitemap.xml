@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lunascene.bowluna.com/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
+  <url><loc>https://lunascene.bowluna.com/guide/</loc></url>
+  <url><loc>https://lunascene.bowluna.com/guide/en/</loc></url>
 </urlset>

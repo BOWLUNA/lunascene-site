@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#16130f">
-  <meta name="description" content="月幕 LunaScene 是自主算力的 AI 影像画布（源码公开）：一张无限画布组织 ComfyUI 工作流、图片与视频，连接自有或租用 GPU，凭回执取回成片，并支持个人 MCP 与 CLI。当前发行 v0.1.0-rc.1。">
+  <meta name="theme-color" content="#131313">
+  <meta name="color-scheme" content="dark">
+  <script src="assets/theme.js"></script>
+  <meta name="description" content="月幕 LunaScene 是自主算力的 AI 影像画布，可组织 ComfyUI 工作流、连接自有或租用的 GPU、凭回执取回成片，并支持个人 MCP 与 CLI。可下载 Linux x64 标准运行包 v0.1.0-rc.1。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="月幕 LunaScene">
   <meta property="og:title" content="月幕 LunaScene · AI 影像创作工作台">
-  <meta property="og:description" content="月幕 LunaScene 是自主算力的 AI 影像画布（源码公开）：一张无限画布组织 ComfyUI 工作流、图片与视频，连接自有或租用 GPU，凭回执取回成片，并支持个人 MCP 与 CLI。当前发行 v0.1.0-rc.1。">
+  <meta property="og:description" content="月幕 LunaScene 是自主算力的 AI 影像画布，可组织 ComfyUI 工作流、连接自有或租用的 GPU、凭回执取回成片，并支持个人 MCP 与 CLI。可下载 Linux x64 标准运行包 v0.1.0-rc.1。">
   <meta property="og:url" content="https://lunascene.bowluna.com/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:image" content="https://lunascene.bowluna.com/assets/social-preview.png">
@@ -18,13 +20,13 @@
   <meta property="og:image:alt" content="月幕 LunaScene — 自主算力的 AI 影像画布">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="月幕 LunaScene · AI 影像创作工作台">
-  <meta name="twitter:description" content="自主算力的 AI 影像画布（源码公开）：画布、自有与租用 GPU、回执取回、个人 MCP 与 CLI。当前发行 v0.1.0-rc.1。">
+  <meta name="twitter:description" content="月幕 LunaScene 是自主算力的 AI 影像画布，可组织 ComfyUI 工作流、连接自有或租用的 GPU、凭回执取回成片，并支持个人 MCP 与 CLI。可下载 Linux x64 标准运行包 v0.1.0-rc.1。">
   <meta name="twitter:image" content="https://lunascene.bowluna.com/assets/social-preview.png">
   <title>月幕 LunaScene · AI 影像创作工作台</title>
   <link rel="canonical" href="https://lunascene.bowluna.com/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316130f'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='ui-sans-serif,system-ui,serif' font-size='28' fill='%23f4efe6'%3E月%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23131313'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='ui-sans-serif,system-ui,serif' font-size='28' fill='%23faf7f0'%3E月%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="assets/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=rc1.2">
   <script defer src="assets/gsap/gsap.min.js"></script>
   <script defer src="assets/gsap/ScrollTrigger.min.js"></script>
   <script defer src="assets/gsap/ScrollToPlugin.min.js"></script>
@@ -34,7 +36,7 @@
       document.documentElement.classList.add('will-intro');
     }
   </script>
-  <script type="module" src="assets/site.js"></script>
+  <script type="module" src="assets/site.js?v=rc1.2"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -44,13 +46,11 @@
       "applicationSubCategory": "AI image and video workbench",
       "operatingSystem": "Linux x64",
       "softwareVersion": "0.1.0-rc.1",
-      "isAccessibleForFree": true,
+      "downloadUrl": "https://lunascene.bowluna.com/downloads/v0.1.0-rc.1/LunaScene-0.1.0-rc.1-runtime.tar.gz",
+      "inLanguage": ["zh-CN", "en"],
       "url": "https://lunascene.bowluna.com/",
-      "downloadUrl": "https://github.com/BOWLUNA/LunaScene/releases/tag/v0.1.0-rc.1",
-      "codeRepository": "https://github.com/BOWLUNA/LunaScene",
       "license": "https://polyformproject.org/licenses/noncommercial/1.0.0",
-      "description": "自主算力的 AI 影像画布（源码公开）：无限画布组织 ComfyUI 工作流，连接自有或租用 GPU，凭回执取回成片，支持个人 MCP 与 CLI。",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "月幕 LunaScene 是自主算力的 AI 影像画布，可组织 ComfyUI 工作流、连接自有或租用的 GPU、凭回执取回成片，并支持个人 MCP 与 CLI。可下载 Linux x64 标准运行包 v0.1.0-rc.1。",
       "publisher": { "@type": "Organization", "name": "BOWLUNA", "url": "https://bowluna.com" }
     }
   </script>
@@ -69,22 +69,30 @@
           <div class="nav-flyout">
             <a href="#features" data-copy="featureCanvasTitle">画布与工作流</a>
             <a href="#feature-gpu" data-copy="featureGpuTitle">自有与租用 GPU 统筹</a>
-            <a href="#feature-receipt" data-copy="featureReceiptTitle">回执取回与离线可续</a>
+            <a href="#feature-receipt" data-copy="featureReceiptTitle">按任务号取回成片</a>
             <a href="#feature-agent" data-copy="featureAgentTitle">个人 MCP 与 CLI 驱动</a>
           </div>
         </div>
         <a href="#workflow" data-copy="navWorkflow" data-nav-for="workflow">工作流</a>
         <a href="#why" data-copy="navWhy" data-nav-for="why">为什么</a>
-        <a href="https://github.com/BOWLUNA/LunaScene/blob/main/docs/guide/OVERVIEW.md" data-copy="navDocs" data-href="docsHref">文档</a>
-        <a href="https://github.com/BOWLUNA/LunaScene/releases/tag/v0.1.0-rc.1" data-copy="navRelease">发行</a>
-        <a href="https://github.com/BOWLUNA/LunaScene" data-copy="navGithub">GitHub</a>
+        <a href="#platforms" data-copy="chapterPlatforms" data-nav-for="platforms">路线</a>
+        <a href="/#release" data-copy="navRelease" data-nav-for="release" aria-label="下载与校验" data-label="releaseTitle">下载</a>
       </nav>
       <div class="header-actions">
-        <a class="header-release" href="https://github.com/BOWLUNA/LunaScene/releases/tag/v0.1.0-rc.1" data-copy="navRelease">发行</a>
+        <a class="header-release" href="/#release" data-copy="navRelease" aria-label="下载与校验" data-label="releaseTitle">下载</a>
         <div class="language-switch" role="group" aria-label="页面语言" data-label="languageLabel" data-languages hidden>
           <button type="button" lang="zh-CN" data-language="zh-CN" aria-pressed="true">中文</button>
           <button type="button" lang="en" data-language="en" aria-pressed="false">English</button>
         </div>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="浅色主题" aria-pressed="false">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.9 13.4A8.9 8.9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/>
+          </svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3"/>
+          </svg>
+        </button>
         <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="菜单" data-label="menuLabel">
           <span class="nav-toggle-icon" aria-hidden="true"></span>
         </button>
@@ -113,19 +121,19 @@
             <div class="hero-copy">
               <div class="hero-rise">
                 <div class="hero-copy-shift">
-                  <p class="hero-category" data-copy="heroCategory">自主算力的 AI 影像画布 · 源码公开</p>
+                  <p class="hero-category" data-copy="heroCategory">自主算力的 AI 影像画布</p>
                   <h1 id="hero-title">
                     <span class="hero-chinese" lang="zh-CN">月幕</span>
                     <span class="hero-wordmark" lang="en">LunaScene</span>
                   </h1>
                   <p class="hero-slogan" data-copy="heroSlogan">让平台追着人走，而不是人追着平台走</p>
-                  <p class="hero-description" data-copy="heroDescription">无限画布组织 ComfyUI 工作流、图片、视频与参数，改一版立刻再跑一版；自有显卡或任意租来的 GPU 实例都能接入，没有显卡的笔记本也能经 SSH 调度多台。</p>
+                  <p class="hero-description" data-copy="heroDescription">把 ComfyUI 工作流、图片、视频和参数放在一张无限画布上。用本机显卡创作，也可以从笔记本经 SSH 连接已配对的 GPU 实例。</p>
                   <div class="hero-actions">
-                    <a class="primary-link" href="https://github.com/BOWLUNA/LunaScene/releases/tag/v0.1.0-rc.1" data-copy="heroDownload">下载 v0.1.0-rc.1</a>
-                    <a class="secondary-link" href="https://github.com/BOWLUNA/LunaScene" data-copy="heroGithub">GitHub</a>
-                    <a class="hero-text-link" href="#workflow" data-copy="heroWorkflow">看工作流</a>
+                    <a class="primary-link" href="/downloads/v0.1.0-rc.1/LunaScene-0.1.0-rc.1-runtime.tar.gz" download data-copy="download">下载 Linux 版</a>
+                    <a class="secondary-link" href="/guide/" data-copy="guide">启动指南</a>
+                    <a class="hero-text-link" href="/#release" data-copy="checkDetails">查看校验值</a>
                   </div>
-                  <p class="hero-scope" data-copy="heroScope">当前发行 v0.1.0-rc.1 提供 Linux x64 运行包；支持平台与 SHA-256 详见发行页。</p>
+                  <p class="hero-scope" data-copy="heroScope">Linux x64 · v0.1.0-rc.1 · 8.25 MiB</p>
                 </div>
               </div>
             </div>
@@ -170,7 +178,7 @@
         <div class="section-head reveal">
           <p class="chapter-kicker"><span class="chapter-index">01</span><span data-copy="chapterPlatforms">路线</span></p>
           <h2 id="platforms-title" data-copy="whyRoadmapLabel">路线覆盖</h2>
-          <p data-copy="whyRoadmap">客户端路线覆盖 Windows、Linux、macOS、Android、iOS、鸿蒙、信创与小程序，尚未全部交付。</p>
+          <p data-copy="whyRoadmap">客户端路线覆盖 Windows、Linux、macOS、Android、iOS、鸿蒙、信创与小程序。</p>
         </div>
       </div>
       <div class="marquee reveal-fade" data-marquee role="region" aria-label="路线覆盖" data-label="whyRoadmapLabel">
@@ -180,9 +188,9 @@
               <span class="platform-name">Windows</span>
               <span class="platform-status" data-copy="statusPlanned">规划中</span>
             </li>
-            <li class="platform platform-shipping">
+            <li class="platform platform-linux">
               <span class="platform-name">Linux</span>
-              <span class="platform-status" data-copy="statusShipping">当前发行 · Linux x64</span>
+              <span class="platform-status" data-copy="statusLinux">Linux x64 · RC1 可下载</span>
             </li>
             <li class="platform">
               <span class="platform-name">macOS</span>
@@ -218,9 +226,9 @@
         <div class="reveal">
           <p class="chapter-kicker"><span class="chapter-index">02</span><span data-copy="chapterCanvas">画布</span></p>
           <h2 id="features-title" data-copy="featuresTitle">画布、算力、回执与 Agent</h2>
-          <p class="chapter-intro" data-copy="featuresIntro">当前发行 v0.1.0-rc.1 的接入与取片已在自备机器与 AutoDL 租用实例上验证；模型与节点仍由你在 ComfyUI 中准备。</p>
+          <p class="chapter-intro" data-copy="featuresIntro">工作台连接你的 ComfyUI 实例。请在实例上准备工作流所需的模型与节点。</p>
           <h3 data-copy="featureCanvasTitle">画布与工作流</h3>
-          <p data-copy="featureCanvasBody">无限画布组织 ComfyUI 工作流、图片、视频与参数，改一版立刻再跑一版；原生双向同步，随时一键切回原生界面。</p>
+          <p data-copy="featureCanvasBody">在无限画布上整理 ComfyUI 工作流、图片、视频与参数。打开原生界面继续编辑，回到画布前先确认同步状态。</p>
         </div>
         <div class="feature-art feature-art--canvas feature-frame reveal-fade depth" data-depth="-0.24" aria-hidden="true">
           <span class="feature-node"><i></i><i></i></span>
@@ -235,7 +243,7 @@
         <div class="reveal">
           <p class="chapter-kicker"><span class="chapter-index">03</span><span data-copy="chapterCompute">算力</span></p>
           <h2 id="feature-gpu-title" data-copy="featureGpuTitle">自有与租用 GPU 统筹</h2>
-          <p data-copy="featureGpuBody">连接自有显卡或任意租来的 GPU 实例（如 AutoDL、云主机），没有显卡的笔记本也能经 SSH 调度多台实例。</p>
+          <p data-copy="featureGpuBody">连接自有显卡或支持 SSH 的租用实例。运行前先检查目标实例的节点、模型与可用状态。</p>
         </div>
         <div class="feature-art feature-frame reveal-fade depth" data-depth="-0.24" aria-hidden="true">
           <span class="feature-instance"><i></i><i></i></span>
@@ -247,8 +255,8 @@
       <div class="feature-chapter-inner">
         <div class="reveal">
           <p class="chapter-kicker"><span class="chapter-index">04</span><span data-copy="chapterReceipt">回执</span></p>
-          <h2 id="feature-receipt-title" data-copy="featureReceiptTitle">回执取回与离线可续</h2>
-          <p data-copy="featureReceiptBody">每次运行生成独立回执，成片自动收录并可按原任务号找回；设备断开后仍可取回已收录成片，项目可导出重绑续编。</p>
+          <h2 id="feature-receipt-title" data-copy="featureReceiptTitle">按任务号取回成片</h2>
+          <p data-copy="featureReceiptBody">回执记录提交的版本和产物。设备断开后，只要工作台和素材库可用且你仍有读取权限，就能按原任务号取回已收录的成片。</p>
         </div>
         <div class="feature-art feature-art--media feature-frame reveal-fade depth" data-depth="-0.24" aria-hidden="true">
           <span class="feature-media-back"></span>
@@ -317,13 +325,29 @@
                 <p data-copy="descConnect">在管理端配对自有显卡或租用的 GPU 实例；经已验证的 SSH 接入后，工作台即可看到该实例上真实运行的 ComfyUI。</p>
               </div>
               <div class="workflow-panel" id="workflow-generate" data-panel="generate" hidden>
-                <p data-copy="descGenerate">在画布上打开工作流、准备素材，改一个输入就再跑一版；随时一键切回原生 ComfyUI 界面继续深调。</p>
+                <p data-copy="descGenerate">在画布上准备素材，调整输入并再次运行。也可以从本机工作台打开原生 ComfyUI，细调节点参数。</p>
               </div>
               <div class="workflow-panel" id="workflow-review" data-panel="review" hidden>
-                <p data-copy="descReview">每次运行都有任务回执。成片自动收录，设备断开后仍可按原任务号取回；项目可导出重绑，接着续编。</p>
+                <p data-copy="descReview">等工作台收录成片后再释放设备。只要素材库可用且你有读取权限，就能在工作台按原任务号取回原片。</p>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="release-status" id="release" data-chapter="release" aria-labelledby="release-title" tabindex="-1">
+      <div class="shell">
+        <h2 id="release-title" data-copy="releaseTitle">下载与校验</h2>
+        <p class="release-availability" data-copy="releaseAvailability">Linux x64 标准运行包 · v0.1.0-rc.1</p>
+        <p data-copy="releaseScope">含工作台网页和命令行工具。使用 Node.js 22.22.0 即可在本机打开。生成影像需另备 ComfyUI、模型和算力。</p>
+        <p data-copy="releaseNative">从本机工作台打开原生 ComfyUI。管理端在另一台电脑上时，需先配置 SSH 端口转发。远程 HTTPS 页面无法直接打开原生界面。</p>
+        <p data-copy="releaseVerify">文件大小为 8,653,498 字节。解压前请核对 SHA-256。</p>
+        <code class="release-digest">d2ba488b84f4be20dddd2308cecd51a357a0f5aaa209cb11e044f363f1b134f7</code>
+        <div class="release-actions">
+          <a class="primary-link" href="/downloads/v0.1.0-rc.1/LunaScene-0.1.0-rc.1-runtime.tar.gz" download data-copy="download">下载 Linux 版</a>
+          <a class="secondary-link" href="/downloads/v0.1.0-rc.1/SHA256SUMS.txt" download data-copy="checksum">下载校验文件</a>
+          <a class="hero-text-link" href="/guide/" data-copy="guide">启动指南</a>
         </div>
       </div>
     </section>
@@ -338,12 +362,13 @@
         <div class="why-foot reveal">
           <p class="why-roadmap">
             <span class="why-roadmap-label" data-copy="whyRoadmapLabel">路线覆盖</span>
-            <span data-copy="whyRoadmap">客户端路线覆盖 Windows、Linux、macOS、Android、iOS、鸿蒙、信创与小程序，尚未全部交付。</span>
+            <span data-copy="whyRoadmap">客户端路线覆盖 Windows、Linux、macOS、Android、iOS、鸿蒙、信创与小程序。</span>
           </p>
-          <a class="why-link" href="https://github.com/BOWLUNA/LunaScene/blob/main/docs/guide/WHY.md" data-copy="whyLink" data-href="whyHref">为什么选月幕</a>
+          <a class="why-link" href="#platforms" data-copy="whyLink">查看路线</a>
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="site-footer">
@@ -352,13 +377,13 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <span lang="en">LunaScene</span>
       </a>
-      <nav class="footer-links" aria-label="站内与仓库入口" data-label="footerNavLabel">
+      <nav class="footer-links" aria-label="页脚导航" data-label="footerNavLabel">
         <a href="#features" data-copy="navFeatures">功能</a>
         <a href="#platforms" data-copy="chapterPlatforms">路线</a>
         <a href="#why" data-copy="footerWhy">为什么选月幕</a>
-        <a href="https://github.com/BOWLUNA/LunaScene/blob/main/docs/guide/OVERVIEW.md" data-copy="footerDocs" data-href="docsHref">文档</a>
-        <a href="https://github.com/BOWLUNA/LunaScene/releases/tag/v0.1.0-rc.1" data-copy="footerRelease">发行页</a>
-        <a href="https://github.com/BOWLUNA/LunaScene" data-copy="footerGithub">GitHub 仓库</a>
+        <a href="#workflow" data-copy="navWorkflow">工作流</a>
+        <a href="/#release" data-copy="releaseTitle">下载与校验</a>
+        <a href="/guide/" data-copy="guide">启动指南</a>
         <a class="studio-link" href="https://bowluna.com" aria-label="前往 BOWLUNA 网站" data-label="studioLabel">BOWLUNA</a>
       </nav>
       <p class="footer-license">

@@ -3,46 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d0c13">
+  <meta name="theme-color" content="#131313">
+  <meta name="color-scheme" content="dark">
+  <script src="/assets/theme.js"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=rc1.2">
   <meta name="robots" content="noindex">
-  <title>未找到 — 月幕 LunaScene</title>
+  <meta name="description" content="页面不存在。请返回月幕首页或查看启动指南。 Page not found. Visit LunaScene or read the start guide.">
+  <title>页面不存在 / Page not found · 月幕 LunaScene</title>
   <style>
-    :root { color-scheme: dark; }
     body {
       margin: 0; min-height: 100vh; display: flex; flex-direction: column;
       justify-content: center; padding: 8vh 6vw;
-      background: #16130f; color: #f4efe6;
-      font-family: system-ui, "Noto Sans CJK SC", "PingFang SC", -apple-system, "Segoe UI", sans-serif;
     }
     main { width: min(100%, 42rem); margin-inline: auto; }
-    .eyebrow { margin: 0 0 1.25rem; color: #b09a84; font-size: .8125rem; letter-spacing: .18em; }
+    .not-found-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; margin-bottom: 1.25rem;
+    }
+    .eyebrow { color: var(--accent); font-size: .8125rem; letter-spacing: .18em; }
     h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); font-weight: 520; letter-spacing: -.03em; }
-    .lead { margin: 1rem 0 2.25rem; color: #cbbba8; line-height: 1.7; }
+    h1 span { display: block; font-size: .75em; }
+    .lead { margin: 1rem 0 2.25rem; color: var(--muted); line-height: 1.7; }
+    .lead span { display: block; }
     .links { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin: 0; padding: 0; list-style: none; }
     .links a {
-      display: inline-flex; min-height: 2.75rem; align-items: center;
-      padding: .6rem 1.15rem; border: 1px solid rgb(244 239 230 / 14%);
-      border-radius: 10px; color: #f4efe6; font-size: .9375rem; text-decoration: none;
+      display: inline-flex; min-height: 2.75rem; align-items: center; gap: .35rem;
+      padding: .6rem 1.15rem; border: 1px solid var(--stroke);
+      border-radius: 10px; color: var(--ink); font-size: .9375rem; text-decoration: none;
       transition: border-color .3s, background .3s;
     }
-    .links a:hover { border-color: #8a7b6c; background: rgb(244 239 230 / 5%); }
-    .links .primary { border-color: #e0bc78; background: #e0bc78; color: #1a140c; font-weight: 650; }
-    .links .primary:hover { background: #edd7a6; }
-    .license { margin: 2.5rem 0 0; color: #b09a84; font-size: .8125rem; line-height: 1.7; }
-    a:focus-visible { outline: 2px solid #e4c07a; outline-offset: 4px; }
+    .links a:hover { border-color: var(--accent); background: var(--hover); }
+    .links .primary { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 650; }
+    .links .primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
+    .license { margin: 2.5rem 0 0; color: var(--dim); font-size: .8125rem; line-height: 1.7; }
+    .license a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
   </style>
 </head>
 <body>
   <main>
-    <p class="eyebrow">月幕 LunaScene</p>
-    <h1>页面不存在</h1>
-    <p class="lead">这个地址没有对应的页面。This page does not exist.</p>
+    <div class="not-found-bar">
+      <p class="eyebrow">月幕 LunaScene</p>
+      <button type="button" class="theme-toggle" data-theme-toggle data-bilingual aria-label="浅色主题 · Light theme" aria-pressed="false">
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.9 13.4A8.9 8.9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/>
+        </svg>
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3"/>
+        </svg>
+      </button>
+    </div>
+    <h1>页面不存在 <span lang="en">Page not found</span></h1>
+    <p class="lead">可以从首页下载 Linux x64 版，或按指南启动工作台。<span lang="en">Download the Linux x64 runtime or follow the start guide.</span></p>
     <ul class="links">
-      <li><a class="primary" href="/">回到首页 · Home</a></li>
-      <li><a href="https://github.com/BOWLUNA/LunaScene/releases/tag/v0.1.0-rc.1">v0.1.0-rc.1 发行页 · Release</a></li>
-      <li><a href="https://github.com/BOWLUNA/LunaScene">GitHub</a></li>
+      <li><a class="primary" href="/">回到首页 <span lang="en">· Home</span></a></li>
+      <li><a href="/#release">下载与校验 <span lang="en">· Download</span></a></li>
+      <li><a href="/guide/">启动指南</a></li>
+      <li><a href="/guide/en/" lang="en">Start guide</a></li>
     </ul>
-    <p class="license">Copyright (c) 2026 BOWLUNA. 月幕自研软件采用 PolyForm Noncommercial 1.0.0 许可。</p>
+    <p class="license">
+      <span lang="en">Copyright (c) 2026 BOWLUNA.</span><br>
+      <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" lang="en">PolyForm Noncommercial 1.0.0</a><br>
+      月幕自研软件可免费用于个人与非商业用途。第三方组件和模型适用各自的许可。<br>
+      <span lang="en">LunaScene is free for personal and noncommercial use. Third-party components and models are covered by their own licenses.</span>
+    </p>
   </main>
 </body>
 </html>
