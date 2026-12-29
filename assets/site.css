@@ -219,6 +219,22 @@ main[id], .workflow-panel[id] { scroll-margin-top: calc(var(--header-height) + 1
   visibility: hidden;
 }
 
+@media (min-width: 761px) {
+  .nav-group > [aria-expanded="true"] + .nav-flyout,
+  html:not(.js) .nav-group:is(:hover, :focus-within) .nav-flyout {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .nav-flyout {
+    transform: translateY(-.5rem);
+    transition: opacity .2s var(--ease), transform .2s var(--ease);
+  }
+}
+
 .nav-flyout a {
   display: flex;
   min-height: 2.75rem;

@@ -1,5 +1,5 @@
 import { createMoon } from './moon.js';
-import { setupMotion } from './motion.js';
+import { setupMotion } from './motion.js?v=rc1.3';
 import { createParallax } from './parallax.js';
 
 const copy = {
@@ -554,7 +554,26 @@ function setupMenu() {
   const nav = document.querySelector('#site-nav');
   if (!header || !toggle || !nav) return;
 
+  const desktop = window.matchMedia('(min-width: 761px)');
+  const group = nav.querySelector('.nav-group');
+  const trigger = group.querySelector('[aria-controls="feature-links"]');
+  function expand(open) {
+    if (desktop.matches) trigger.setAttribute('aria-expanded', String(open));
+    else trigger.removeAttribute('aria-expanded');
+  }
+  expand(false);
+  desktop.addEventListener('change', closeMenu);
+  group.addEventListener('pointerenter', () => expand(true));
+  group.addEventListener('pointerleave', () => {
+    if (!group.contains(document.activeElement)) expand(false);
+  });
+  group.addEventListener('focusin', () => expand(true));
+  group.addEventListener('focusout', event => {
+    if (!group.contains(event.relatedTarget)) expand(false);
+  });
+
   function closeMenu() {
+    expand(false);
     header.classList.remove('is-open');
     toggle.setAttribute('aria-expanded', 'false');
   }
@@ -570,7 +589,10 @@ function setupMenu() {
     if (event.target.closest('.site-nav a')) closeMenu();
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeMenu();
+    if (event.key !== 'Escape') return;
+    if (desktop.matches && group.contains(document.activeElement)) trigger.focus();
+    if (header.classList.contains('is-open')) toggle.focus();
+    closeMenu();
   });
   document.addEventListener('click', event => {
     if (!header.classList.contains('is-open') || header.contains(event.target)) return;

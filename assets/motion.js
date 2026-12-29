@@ -22,6 +22,7 @@ function bindInPageLinks(header) {
     if (link.dataset.step) return;
     link.addEventListener('click', event => {
       if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const id = link.getAttribute('href');
       if (!id || id.length < 2) return;
       const target = document.querySelector(id);
@@ -261,31 +262,6 @@ export function setupMotion() {
       hero.classList.remove('is-phase-scroll');
       delete window.__lunasceneMoonScroll;
     };
-  });
-
-  motion.add('(min-width: 761px) and (prefers-reduced-motion: no-preference)', () => {
-    document.querySelectorAll('.nav-group').forEach(group => {
-      const panel = group.querySelector('.nav-flyout');
-      const trigger = group.querySelector('[aria-haspopup]');
-      if (!panel || !trigger) return;
-      gsap.set(panel, { autoAlpha: 0, y: -8 });
-      const tl = gsap.timeline({ paused: true, defaults: { duration: 0.3, ease: 'power2.out' } });
-      tl.to(panel, { autoAlpha: 1, y: 0 });
-      const open = () => {
-        tl.play();
-        trigger.setAttribute('aria-expanded', 'true');
-      };
-      const close = () => {
-        tl.reverse();
-        trigger.setAttribute('aria-expanded', 'false');
-      };
-      group.addEventListener('pointerenter', open);
-      group.addEventListener('pointerleave', close);
-      group.addEventListener('focusin', open);
-      group.addEventListener('focusout', event => {
-        if (!group.contains(event.relatedTarget)) close();
-      });
-    });
   });
 
   motion.add('(min-width: 761px) and (prefers-reduced-motion: no-preference)', () => {
